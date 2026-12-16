@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#232428">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Uma fábula interativa de Nilton Machado sobre o jeito de aprender de cada criança e o trabalho da Escola Legal.">
+<title>O vale sem nome | Escola Legal</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:DM;src:url("DMSans_700Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url("DMSans_400Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Manuscrita;src:url("Caveat_700Bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{--ink:#232428;--paper:#f2f3f5;--gold:#f4d78c;--steel:#b5bac1;--ash:#313338;--accent:#ffda81;--width:min(100vw,177.77778vh)}
+*{box-sizing:border-box}html,body{background:#0c0e11;width:100%;height:100%;margin:0;overflow:hidden;color:var(--paper);font-family:DM,system-ui,sans-serif}body{display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.53em;padding:0;font-weight:700}a{color:var(--gold);text-underline-offset:.17em}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffde80;outline-offset:5px}
+button:disabled{opacity:.32;cursor:default}svg{width:1.3em;height:1.3em;display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:-1px}
+#stage{position:relative;width:var(--width);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;background:var(--ink);touch-action:none}
+@supports(height:100dvh){:root{--width:min(100vw,177.77778dvh)}html,body{height:100dvh}}
+.fill,.slide,.land,.tint{position:absolute;inset:0;width:100%;height:100%}
+.land{object-fit:cover;pointer-events:none}
+.slide{display:block;opacity:0;visibility:hidden;transition:opacity .48s,visibility 0s .49s;pointer-events:none}
+.slide.on{opacity:1;visibility:visible;transition:opacity .54s,visibility 0s;z-index:2;pointer-events:auto}
+.slide.on>.copy{animation:entra .61s cubic-bezier(.2,.85,.27,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(.64cqw)}to{opacity:1;transform:none}}
+.copy{position:absolute;left:6.05%;top:32%;margin:0;width:max-content;max-width:93%;text-shadow:0 .12em .6em #11131670}
+h1,h2,p,blockquote,figure{padding:0;margin:0}h1,h2,blockquote,.big{font-weight:700;font-size:5.3cqw;line-height:1.05;letter-spacing:-.052em}
+em{color:var(--gold);font-style:normal}strong{font-weight:700}i.hand,.hand{font-family:Manuscrita,cursive;font-weight:700;font-style:normal;color:var(--accent);letter-spacing:-.042em;line-height:.95}
+.byline{font-size:1.57cqw;letter-spacing:-.018em;line-height:1.35;color:#f7f2e8}
+#front .tint,#dry .tint,.finalShade{background:radial-gradient(ellipse 59% 79% at 7% 23%,#141b23bc 4%,#171c245c 53%,transparent 88%)}
+#front .copy{top:20.5%}#front h1{font-size:7.9cqw;line-height:.88}
+#front h1 .hand{display:block;font-size:1.1em;margin:-.025em 0 .23em -.05em;line-height:.99;transform:rotate(-3deg);transform-origin:15% 50%}
+#front .byline{font-weight:400;font-size:1.58cqw;letter-spacing:.006em}#front .byline strong{color:#fff2cc}
+.traveler .tint{background:linear-gradient(90deg,#101923d9,#171d26ab 29%,transparent 57%)}
+#count .copy{top:28%;left:6%}#count h2{font-size:5.05cqw;line-height:1.05}#count .hand{font-size:1.32em}
+#verdict .copy{top:24%;width:48%}#verdict blockquote{font-size:5.9cqw;transform:rotate(-3deg);line-height:1.02;letter-spacing:-.032em;margin-left:-.24em;color:#ffdf8e}
+#verdict blockquote span{display:block;padding-left:.28em}
+#classroom .tint{background:linear-gradient(90deg,#16182070,#16181fab 23%,transparent 51%)}
+#classroom .copy{top:29%}#classroom h2{font-size:5.4cqw}
+#classroom .hand{font-size:1.28em;display:inline-block;transform:rotate(-3deg);margin:.02em 0 0 -.035em}
+.reflex .tint{background:linear-gradient(90deg,#191a2099,#191a20ad 33%,transparent 56%)}
+#voice .copy{top:26.4%}#voice blockquote{font-size:4.24cqw;letter-spacing:-.044em;line-height:1.12;text-indent:-.42em}
+#voice figcaption{margin-top:2.3cqw;font-size:1.52cqw;line-height:1.48;letter-spacing:-.01em;color:#d5dae0}#voice figcaption strong{color:#fff8e8}
+#inner .tint{background:linear-gradient(90deg,#15161af7 0%,#16171bed 33%,#15171dc4 48%,#15171d2b 69%)}
+#inner .copy{top:29%}#inner .big{font-size:4.22cqw}#inner .hand{display:block;font-size:5.93cqw;line-height:1.03;margin-top:1.35cqw;transform:rotate(-2deg)}
+#inner.on .hand{animation:surge .95s 1.6s ease-out both}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+#table .copy{top:6%;left:12%;width:76%;text-align:center}#table h2{font-size:4.33cqw}
+#table .tint{background:linear-gradient(180deg,#1c1c22a1,transparent 25%)}
+#table.on .reveal{animation:simul 3.8s ease both}
+@keyframes simul{0%,16%{opacity:.8;clip-path:polygon(32% 24%,100% 25%,100% 100%,32% 100%)}36%,57%{opacity:.8;clip-path:polygon(68% 24%,100% 25%,100% 100%,68% 100%)}82%,100%{opacity:0;clip-path:polygon(100% 24%,100% 25%,100% 100%,99% 100%)}}
+.reveal{background:linear-gradient(180deg,transparent 24%,#10161d 33%);pointer-events:none;opacity:0}
+#jump .copy{top:21%;left:7.4%}#jump h2{font-size:4.98cqw;line-height:1.03}#jump .hand{font-size:1.25em}
+#hint{font-size:1.8cqw;font-weight:400;line-height:1.28;width:42cqw;margin-top:1.78cqw;color:#f3f1e9;min-height:4.9cqw}
+.playrow{display:flex;gap:1.4cqw;align-items:center;margin-top:1.2cqw;font-size:1.5cqw}
+.solid{display:inline-flex;justify-content:center;align-items:center;background:var(--gold);color:#252525;line-height:1.1;border-radius:100px;padding:.82em 1.65em;box-shadow:0 .25em 1em #0003;font-weight:700;transition:background .2s,transform .12s}
+.solid:hover{background:#ffe8af}.solid:active,.solid.held{transform:translateY(2px);background:#fff1c2}
+#leap{touch-action:none;min-width:10cqw;font-size:1.76cqw;-webkit-touch-callout:none}
+#tip{font-size:1.37cqw;color:#ffe29d;padding:.75em 0;text-decoration:underline;text-underline-offset:.37em}
+#toy,#toyShadow,#target{position:absolute;left:73.3%;pointer-events:none}
+#toy{height:16.5%;width:auto;bottom:16.1%;translate:-50% 0;filter:drop-shadow(0 .15cqw .18cqw #0a0a0aaa)}
+#toyShadow{bottom:15.25%;width:8.1%;border-radius:100%;height:1.6%;translate:-50% 0;background:#341f1bc9;filter:blur(.12cqw)}
+#target{top:24.5%;translate:-50% -50%;font-size:7.2cqw;color:var(--accent);text-shadow:0 0 .43em #f5b23191,0 0 .08em #ee9e27;line-height:1;filter:drop-shadow(0 0 2px #fff5c4);transition:opacity .19s;animation:brilha 2.1s alternate ease-in-out infinite}
+@keyframes brilha{from{transform:scale(.92)}to{transform:scale(1.07)}}
+#target.got{opacity:0}
+#fx,#rain{pointer-events:none}
+#learn .tint{background:linear-gradient(90deg,#11182199,#0c142063 55%,transparent 90%)}
+#learn .copy{top:17.7%;left:7%}#learn h2{font-size:4.8cqw;margin-bottom:3.45cqw}
+#learn p{font-size:2.58cqw;line-height:1.47;letter-spacing:-.024em}
+#learn p.kicker{margin-top:2.48cqw;color:#c7daec;font-size:1.55cqw;letter-spacing:0}
+#learn .robot{position:absolute;height:29%;bottom:15.9%;left:73.3%;translate:-50% 0}
+#learn .stargold{position:absolute;font-size:5cqw;color:#ffe093;top:21%;left:73.3%;translate:-50% 0;text-shadow:0 0 .4em #e8ca5e}
+#mentor .land{object-position:left center;width:96.7%;left:3.3%;object-fit:cover}
+#mentor .tint{background:linear-gradient(90deg,#1a1b21 13%,#18191de0 24%,#1c1e23a8 33%,transparent 47%)}
+#mentor .copy{top:28.7%;left:5%}#mentor h2{font-size:4.55cqw}#mentor .hand{font-size:1.31em;display:inline-block;transform:rotate(-2deg)}
+#circle .land{object-position:left center;width:97.9%;left:2.1%;object-fit:cover}
+#circle .tint{background:linear-gradient(90deg,#1c1c21 9%,#18191dde 22%,#1c1e23a0 32%,transparent 40%)}
+#circle .copy{top:23%;left:5%}#circle h2{font-size:3.62cqw;line-height:1.11}
+#circle .hand{display:inline-block;font-size:1.31em;transform:rotate(-2deg);line-height:.96;margin-top:.15em}
+#expo .tint{background:linear-gradient(180deg,#101419de,#10141ab3 16%,transparent 36%)}
+#expo .copy{left:0;top:9.5%;width:100%;max-width:100%;text-align:center}
+#expo h2{font-size:4.25cqw;line-height:1.13;text-shadow:0 .06em .26em #000,0 .07em .6em #000}
+#personal .copy{top:24.7%}#personal h2{font-size:4.7cqw}#personal .hand{font-size:1.31em;display:inline-block;transform:rotate(-3deg);margin-left:-.025em}
+#dry .copy,#spring .copy{top:22.4%;left:6.1%}
+#dry .hand,#spring .hand{display:inline-block;font-size:1.27em;transform:rotate(-3deg);margin-left:-.025em}
+#dry h2,#spring h2{font-size:5.59cqw}
+#spring #blossom,#spring .copy,#spring .finalShade{opacity:0}#spring .copy{animation:none}
+#spring.bloom #blossom{opacity:1;transition:opacity 4.8s cubic-bezier(.51,.08,.37,.97) 3.8s}
+#spring.bloom .copy,#spring.bloom .finalShade{opacity:1;transition:opacity 1.4s ease 9.6s}
+#spring.skip #blossom,#spring.skip .copy,#spring.skip .finalShade{transition:none;opacity:1}
+#spring .byline{font-size:1.67cqw;letter-spacing:.025em;margin-top:2.2cqw;line-height:1.2;font-weight:700}
+#storm{background:linear-gradient(180deg,#101a2ae6,#101d30ab 58%,#101d304d);opacity:0}
+.bloom #storm{animation:storm 8.6s ease-in-out both}@keyframes storm{0%,100%{opacity:0}27%,45%{opacity:.86}}
+#spring.skip #storm{animation:none}
+.brand{color:var(--paper);font:800 clamp(18px,2.33cqw,50px)/1 system-ui,sans-serif;letter-spacing:-.065em;position:absolute;left:5.95%;top:6.65%;z-index:4;pointer-events:none;text-shadow:0 .1em .45em #0007}
+.brand b{font-weight:inherit;color:var(--gold)}
+#stage:not([data-n="1"]) .brand{display:none}
+#controls,#tools{z-index:8;position:absolute;right:3.3%;display:flex;gap:7px;font-size:clamp(14px,1.25cqw,25px);align-items:center;transition:opacity .3s}
+#tools{top:5.2%}#controls{bottom:5.1%;padding:4px 6px;border-radius:100px;background:#171b20cf;box-shadow:0 1px 14px #1112}
+#tools button,#controls button{color:var(--paper);width:2.75em;height:2.75em;border-radius:100%}
+#tools button{background:#151920b8;backdrop-filter:blur(9px)}
+#tools button:hover,#controls button:enabled:hover{color:var(--accent);background:#242833ef}
+#position{min-width:4.2em;padding:0 3px;font-size:.95em;font-variant-numeric:tabular-nums;text-align:center}
+#position span{color:#ddd}#position b{color:var(--gold)}
+#begin{position:absolute;bottom:6.3%;left:6%;z-index:7;display:flex;gap:1.5em;align-items:center;font-size:clamp(14px,1.4cqw,26px);transition:opacity .4s}
+#begin .solid{background:#f8d985;padding:.95em 1.69em;box-shadow:0 .18em 1.2em #0005}
+#begin .solid:hover{background:#fff0bf}
+#begin .solid svg{width:.95em;height:.95em;stroke-width:1.5;fill:currentColor}
+#stage[data-n="1"] #controls,#stage:not([data-n="1"]) #begin{display:none}
+.idle{cursor:none}.idle #tools,.idle #controls,.idle #begin{opacity:0;pointer-events:none}.idle #tools:focus-within,.idle #controls:focus-within,.idle #begin:focus-within{opacity:1;pointer-events:auto}
+#fallback{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#202228f7;color:#ffebbc;font-size:clamp(16px,1.45vw,27px);border-radius:10px;padding:.7em 1em;z-index:50;max-width:90vw;box-shadow:0 3px 22px #0004}
+.slide:not(.on)>.copy{visibility:hidden}
+#black{z-index:55;position:fixed;inset:0;background:black;cursor:none}
+dialog{background:var(--ink);color:var(--paper);border:1px solid #53565e;border-radius:20px;max-height:90dvh;width:min(92vw,850px);padding:clamp(18px,4vw,42px);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.43;box-shadow:0 16px 100px #0007}
+dialog::backdrop{background:#080a0dd9;backdrop-filter:blur(8px)}
+dialog h2{font-size:clamp(24px,4vw,36px);margin:0 0 22px;letter-spacing:-.04em;line-height:1.08;color:var(--gold)}
+#close{position:absolute;right:18px;top:15px;width:38px;height:38px}
+#list{display:grid;grid-template-columns:1fr 1fr;column-gap:17px}
+#list button{justify-content:start;text-align:left;border-bottom:1px solid #3c4046;padding:.56em .45em;font-size:16px;font-weight:400}
+#list button span{color:var(--steel);font-size:14px;font-variant-numeric:tabular-nums;padding-right:.34em}
+#list button.active,#list button:hover{color:var(--gold);background:#36393f}
+.keys{margin:1.3em 0 0;color:#e0e3ea}kbd{font:700 .93em DM,sans-serif;color:var(--gold)}
+details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:700}details p{font-size:15px;color:#d7dce3;margin:12px 0}details a{color:inherit}
+#mobileHelp{display:none}
+@media(max-width:660px){#list{grid-template-columns:1fr}#list button{font-size:15px}}
+@media(max-height:480px) and (orientation:landscape){#tools{right:2%;top:3%}#controls{bottom:2.6%;right:2.4%}#tools button,#controls button{width:2.35em;height:2.35em}}
+@media(max-aspect-ratio:1/1){
+  #stage{overflow:visible}body{background:#181b20}#tools{bottom:calc(100% + 18px);top:auto}#controls{bottom:auto;top:calc(100% + 18px);right:5%}#begin{bottom:auto;top:calc(100% + 18px)}
+  .brand{font-size:3cqw}#mobileHelp{display:block;position:fixed;bottom:5.5%;padding:0 14px;font-size:14px;color:#c3c7ce;text-align:center}#tools button,#controls button{width:3em;height:3em}
+  #leap,#tip{font-size:clamp(12px,1.9cqw,18px);padding:.66em .99em}
+  #jump .copy{top:13%}#jump #hint{font-size:2.37cqw;width:49cqw;min-height:6.3cqw}.playrow{margin-top:2cqw}#voice figcaption{font-size:1.85cqw}
+  .idle #tools,.idle #controls,.idle #begin{opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#spring.bloom #blossom,#spring.bloom .copy,#spring.bloom .finalShade{opacity:1}}
+</style>
+</head>
+<body>
+<main id="stage" data-n="1" aria-label="O vale sem nome, apresentação interativa">
+<div class="brand" aria-label="EduLegal">edu<b>Legal.</b></div>
+<section data-name="O vale sem nome" class="slide on" id="front">
+ <img class="land" alt="Vale seco, com uma árvore sem folhas diante do sol e duas aves no céu." fetchpriority="high" src="vale.webp">
+ <div class="tint"></div>
+ <div class="copy"><h1>O vale<br><i class="hand">sem nome</i></h1><p class="byline"><strong>Nilton Machado</strong>, da Escola Legal</p></div>
+</section>
+<section data-name="A contagem" class="slide traveler" id="count">
+ <img class="land" alt="Um viajante contempla o chão do vale e faz anotações." src="viajante.webp">
+ <div class="tint"></div><div class="copy"><h2>Quantas<br>flores você<br><i class="hand">vê aqui?</i></h2></div>
+</section>
+<section data-name="O caderno do viajante" class="slide traveler" id="verdict">
+ <img class="land" alt="" src="viajante.webp"><div class="tint"></div>
+ <div class="copy"><blockquote class="hand">“Este vale<br><span>é incapaz de</span><span>dar flores.”</span></blockquote></div>
+</section>
+<section data-name="O ritmo da turma" class="slide" id="classroom">
+ <img class="land" alt="Na sala com fileiras de carteiras, um menino imagina um avião de papel voando até a Lua." src="aula.webp">
+ <div class="tint"></div><div class="copy"><h2>Todo mundo<br>no mesmo<br><i class="hand">ritmo?</i></h2></div>
+</section>
+<section data-name="A voz de um estudante" class="slide reflex" id="voice">
+ <img class="land" alt="O menino olha para o próprio reflexo no vidro da janela." src="espelho.webp"><div class="tint"></div>
+ <figure class="copy"><blockquote>“Eles não estão<br>tentando ver<br><em>como a gente<br>pensa.”</em></blockquote>
+ <figcaption><strong>Estudante do ensino médio, Campinas</strong><br><cite>A escola ideal</cite>, Unicamp, 2005, p. 119</figcaption></figure>
+</section>
+<section data-name="A imagem de si" class="slide reflex" id="inner">
+ <img class="land" alt="" src="espelho.webp"><div class="tint"></div>
+ <div class="copy"><p class="big">Eu não consegui.</p><p class="hand">Será que eu<br>não sou capaz?</p></div>
+</section>
+<section data-name="Uma sala, projetos diferentes" class="slide" id="table">
+ <img class="land" alt="Na mesma mesa, uma criança cria um jogo, outra ilustra um livro e uma terceira monta um circuito." src="mesa.webp"><div class="tint"></div><div class="fill reveal"></div>
+ <div class="copy"><h2>Tudo isso <em>ao mesmo tempo</em></h2></div>
+</section>
+<section data-name="O desafio do robô" class="slide" id="jump">
+ <img class="land" alt="Um pequeno robô de papelão está embaixo de uma estrela, sobre uma rocha." src="noite.webp">
+ <div class="copy"><h2>Como alcançar<br><i class="hand">a estrela?</i></h2>
+ <p id="hint" role="status">Aperte a barra de espaço ou toque em Pular.</p>
+ <div class="playrow"><button class="solid" id="leap" aria-describedby="hint">Pular</button><button id="tip">Quero uma pista</button></div></div>
+ <div id="target" aria-hidden="true">✦</div><div id="toyShadow"></div><img alt="" src="robo.webp" id="toy"><canvas class="fill" id="fx" aria-hidden="true"></canvas>
+</section>
+<section data-name="Como aprendo a aprender" class="slide" id="learn">
+ <img class="land" alt="" src="noite.webp"><div class="tint"></div>
+ <div class="copy"><h2>Como eu <em>aprendo?</em></h2>
+ <p>O que quero conseguir?<br>O que aconteceu quando tentei?<br>O que posso mudar na próxima vez?<br><em>De que ajuda eu preciso?</em></p>
+ <p class="kicker">Autorregulação da aprendizagem</p></div>
+ <img class="robot" alt="O mesmo robô de papelão." src="robo.webp"><span class="stargold" aria-hidden="true">✦</span>
+</section>
+<section data-name="O papel de quem educa" class="slide" id="mentor">
+ <img class="land" alt="Uma menina mostra o robô de papelão ao professor. Ele se abaixa para ouvi-la." src="escuta.webp"><div class="tint"></div>
+ <div class="copy"><h2>Me mostra<br>como você<br><i class="hand">pensou?</i></h2></div>
+</section>
+<section data-name="As regras da turma" class="slide" id="circle">
+ <img class="land" alt="Na roda de conversa, as crianças discutem as regras que criaram. O professor escuta." src="roda.webp"><div class="tint"></div>
+ <div class="copy"><h2>Se os pontos<br>sumissem,<br><i class="hand">que regra<br>você manteria?</i></h2></div>
+</section>
+<section data-name="O que a turma conquistou" class="slide" id="expo">
+ <img class="land" alt="Crianças riem juntas ao testar um jogo. Outras criam arte e exploram o céu." src="ideias.webp"><div class="tint"></div>
+ <div class="copy"><h2>O que uma nota <em>deixaria de fora?</em></h2></div>
+</section>
+<section data-name="Um ponto fora da curva" class="slide" id="personal">
+ <img class="land" alt="Um menino olha o céu. Uma estrela brilha fora da curva desenhada pelas outras." src="menino.webp">
+ <div class="copy"><h2>Eu também<br>me sentia<br><i class="hand">um ponto fora<br>da curva.</i></h2></div>
+</section>
+<section data-name="O retorno ao vale" class="slide" id="dry">
+ <img class="land" alt="A paisagem seca do início da história." src="vale.webp"><div class="tint"></div>
+ <div class="copy"><h2>Vamos fazer<br><i class="hand">chover?</i></h2></div>
+</section>
+<section data-name="O vale depois da chuva" class="slide" id="spring">
+ <img class="land" alt="" src="vale.webp"><img class="land" id="blossom" alt="O mesmo vale, agora coberto de flores amarelas e cor-de-rosa, com borboletas e folhas novas na árvore." src="flores.webp">
+ <div class="fill" id="storm"></div><canvas id="rain" class="fill" aria-hidden="true"></canvas><div class="fill finalShade"></div>
+ <div class="copy"><h2>A vida já<br><i class="hand">estava aqui.</i></h2><p class="byline">Escola Legal</p></div>
+</section>
+<nav id="tools" aria-label="Opções">
+ <button id="index" aria-label="Cenas e atalhos" title="Cenas e atalhos (I)"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg></button>
+ <button id="sound" title="Ativar som (S)" aria-label="Ativar som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="wave" d="m16 9 6 6m0-6-6 6"/></svg></button>
+ <button id="full" aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path id="corners" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</nav>
+<div id="begin"><button class="solid" id="start"><svg viewBox="0 0 20 20"><path d="M5 2.5 17 10 5 17.5Z"/></svg>Começar</button></div>
+<nav id="controls" aria-label="Navegação">
+ <button id="prev" title="Voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+ <span id="position"></span>
+ <button id="next" title="Avançar" aria-label="Avançar"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ <button id="replay" title="Repetir a chuva (R)" aria-label="Repetir a chuva" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+</nav>
+</main>
+<div id="mobileHelp">Para ver em tela maior, vire o celular de lado.</div>
+<div id="fallback" role="status" hidden></div><div id="live" class="sr" aria-live="polite"></div><div hidden id="black"></div>
+<dialog id="menu" aria-labelledby="menuTitle">
+ <button id="close" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ <h2 id="menuTitle">O vale sem nome</h2><div id="list"></div>
+ <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
+ <p class="keys">No celular, toque nos controles ou deslize para mudar de cena. No computador, mova o mouse para ver os controles.</p>
+ <details><summary>A proposta da Escola Legal</summary>
+ <p>Um viajante contou as flores de um vale em plena seca. Contou certo. Mas, ao escrever que aquele vale era incapaz de dar flores, o que ele deixou de considerar?</p>
+ <p>Uma prova também registra o que alguém conseguiu fazer em certas condições. Quando a gente olha só para o resultado, pode perder de vista como a criança pensou. E ela própria pode começar a duvidar do que é capaz de aprender.</p>
+ <p>Na Escola Legal, cada criança pode trabalhar em um projeto que faz sentido para ela. Numa mesma mesa, enquanto alguém programa o pulo de um personagem, um colega escreve um livro e outro experimenta um circuito. Nos materiais interativos da EduLegal, cada um encontra pistas para testar uma ideia, observar o resultado e decidir o que fazer em seguida.</p>
+ <p>A equipe acompanha de perto como a criança está se sentindo. Às vezes, uma pista basta. Outras vezes, ela precisa que um adulto se sente ao lado, escute e faça uma parte junto com ela. Aprender a reconhecer a hora de pedir ajuda também é ganhar autonomia.</p>
+ <p>Até as regras de convivência entram nessa conversa. Os alunos criaram um sistema de pontos e se reúnem para avaliar o que está funcionando, o que parece injusto e o que querem mudar.</p>
+ <p>Ao visitar os projetos, experimente perguntar a uma criança <strong>“Me mostra como você pensou?”</strong></p>
+ </details>
+ <details><summary>Sobre a história e as referências</summary>
+ <p>Nilton Machado, Escola Legal. A fábula do viajante se inspira na imagem usada por <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">Ken Robinson no TED</a>. O vale é imaginário. As ilustrações originais, criadas com auxílio de IA, fazem parte da história.</p>
+ <p>Na natureza, o <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">Vale da Morte</a> tem sementes que aguardam condições propícias. Na <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1109048/1/kiill1.pdf" target="_blank" rel="noopener noreferrer">Caatinga</a>, o lírio-da-chuva conserva um bulbo debaixo da terra.</p>
+ <p>A fala na cena 5 é de uma entrevista anônima da dissertação de Nilton Marcos Lício Machado, <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar</cite> (Unicamp, 2005, p. 119). A cena seguinte ilustra uma preocupação discutida nas páginas 114 e 115.</p>
+ <p>A proposta da Escola Legal se inspira em Carl Rogers, <cite>Freedom to Learn</cite> (1969), no <a href="https://doi.org/10.1007/s10648-004-0006-x" target="_blank" rel="noopener noreferrer">trabalho de Paul Pintrich sobre autorregulação</a> (2004) e nos estudos de <a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/06/2020_RyanDeci_IntrinsicandExtrinsic.pdf" target="_blank" rel="noopener noreferrer">Richard Ryan e Edward Deci sobre motivação</a> (2020). O jogo é um exemplo criado para este encontro.</p></details>
+</dialog>
+<noscript>Ative o JavaScript no navegador para apresentar a história interativa.</noscript>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const stage=$('stage'),slides=[...stage.querySelectorAll('.slide')],last=slides.length-1;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const menu=$('menu'),pad=n=>String(n).padStart(2,'0');
+let n=-1,timeout,fadeTimer,loop=0,frame=0,sceneStart=0,ac,sound=false,output,rainNode,down;
+let hasLoaded=false,helpTimer;
+function updateSound(){
+  $('wave').setAttribute('d',sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6');
+  $('sound').ariaLabel=sound?'Silenciar':'Ativar som';
+  $('sound').title=$('sound').ariaLabel+' (S)';$('sound').setAttribute('aria-pressed',String(sound));
+}
+function toggleSound(){
+  try{
+    if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();output=ac.createGain();output.gain.value=0;output.connect(ac.destination)}
+    ac.resume();sound=!sound;output.gain.setTargetAtTime(sound?.38:0,ac.currentTime,.018);
+    updateSound();
+    if(sound){tone(660,.19,0,.11);tone(880,.3,.13,.08);if(n===last&&!$('spring').classList.contains('skip'))rainAudio((performance.now()-sceneStart)/1000)}
+  }catch(e){sound=false;updateSound();$('sound').title='Som indisponível neste navegador'}
+}
+function tone(pitch,duration,wait=0,level=.10,glide=0){
+  if(!sound||!ac)return;
+  const t=ac.currentTime+wait,s=ac.createOscillator(),a=ac.createGain();
+  s.type='sine';s.frequency.setValueAtTime(pitch,t);if(glide)s.frequency.exponentialRampToValueAtTime(glide,t+duration*.7);
+  a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(level,t+.018);a.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  s.connect(a);a.connect(output);s.start(t);s.stop(t+duration+.01);
+}
+function harmony(){[261.626,392,493.883,587.33,783.991].forEach((f,i)=>tone(f,2.25,i*.18,.087))}
+function rainAudio(t0=0){
+  if(!sound||t0>=8||rainNode||reduced)return;
+  const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),samples=buf.getChannelData(0);
+  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain(),now=ac.currentTime;
+  s.buffer=buf;s.loop=true;filter.type='lowpass';filter.frequency.value=2450;
+  g.gain.value=0;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.22,now+Math.max(.05,2.4-t0));
+  if(t0<4.6)g.gain.setValueAtTime(.22,now+4.6-t0);g.gain.linearRampToValueAtTime(0,now+8.2-t0);
+  s.connect(filter);filter.connect(g);g.connect(output);s.start();s.stop(now+8.45-t0);rainNode=s;
+}
+function clearRain(){if(rainNode){try{rainNode.stop()}catch(e){}rainNode=null}cancelAnimationFrame(frame);clearTimeout(timeout)}
+function paint(id){
+ const canvas=$(id);canvas.width=1600;canvas.height=900;return canvas.getContext("2d");
+}
+function shower(){
+  const s=$('spring'),c=paint('rain');clearRain();s.classList.remove('skip','bloom');void s.offsetWidth;s.classList.add('bloom');
+  sceneStart=performance.now();
+  if(reduced){s.classList.add('skip');return}
+  const drops=Array.from({length:350},()=>({x:Math.random()*1790,y:Math.random()*1000,len:12+Math.random()*26,v:710+Math.random()*670,d:Math.random()*.72+.18}));
+  rainAudio();timeout=setTimeout(()=>{if(n===last) harmony()},6800);
+  function fall(now){
+    let t=(now-sceneStart)/1000;c.clearRect(0,0,1600,900);
+    if(t>7.9||n!==last)return;
+    let amount=Math.min(1,t/2.8,(7.9-t)/3.6);
+    c.lineCap='round';c.strokeStyle='#cde9f2';
+    for(let i=0;i<drops.length*amount;i++){
+      const r=drops[i],y=(r.y+t*r.v)%1000-60,x=(r.x-y*.13+1790)%1790-75;
+      c.globalAlpha=r.d*amount*.57;c.lineWidth=r.d*1.6;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x-r.len*.13,y+r.len);c.stroke();
+    }
+    c.globalAlpha=1;frame=requestAnimationFrame(fall)
+  }frame=requestAnimationFrame(fall)
+}
+window.addEventListener('resize',()=>quiet());
+function skip(){clearRain();$('spring').classList.add('skip');paint('rain')}
+const toy=$('toy'),target=$('target'),sh=$('toyShadow'),hint=$('hint'),leap=$('leap'),tip=$('tip');
+const initHint='Aperte a barra de espaço ou toque em Pular.';
+let flying=false,held=false,solved=false,asks=0,fx,burst=0,releaseAt=0,startAt=0,tried=false;
+function restartGame(){
+  cancelAnimationFrame(loop);fx=paint('fx');
+  flying=held=solved=tried=false;asks=burst=0;toy.style.bottom='16.1%';sh.style.transform='';target.classList.remove('got');hint.textContent=initHint;
+  leap.classList.remove('held');tip.textContent='Quero uma pista';leap.textContent='Pular'
+}
+function revealHint(){
+  if(solved){restartGame();return}
+  asks+=1;hint.textContent=asks===1?'E se você mudar o tempo que segura a tecla?':'Mantenha a barra de espaço ou o botão Pular pressionado até tocar a estrela.';
+  tip.textContent=asks===1?'Mais uma pista':'Ver o salto';
+  if(asks>=3&&!flying)takeoff(true);
+}
+function land(){
+  held=false;releaseAt=performance.now();leap.classList.remove('held')
+}
+function takeoff(demo=false){
+  if(flying||slides[n].id!=='jump')return;
+  if(solved)restartGame();flying=held=true;releaseAt=0;leap.classList.add('held');startAt=performance.now();
+  tone(280,.30,0,.13,660);
+  let particles=[];
+  function fly(now){
+    if(slides[n].id!=='jump')return;
+    let t=Math.max(0,(now-startAt)/1000);
+    if(held&&(demo||t>1.6)&&t>.48)land();
+    // Ballistic motion with lower effective gravity during a sustained press.
+    const hold=Math.min(.43,held?t:Math.max(0,(releaseAt-startAt)/1000),t);
+    const speed=1.20,first=.94,gravity=3.75,after=t-hold;
+    const lift=(speed*hold-first*hold*hold/2)+(speed-first*hold)*after-gravity*after*after/2;
+    const y=Math.max(0,lift);
+    toy.style.bottom=(16.1+100*y)+'%';sh.style.transform='scale('+(1-y*.98)+')';
+    if(!solved&&lift>=.405){
+      solved=true;target.classList.add('got');burst=now;
+      tip.textContent='Recomeçar';hint.textContent='Chegou! O que fez o robô pular mais alto?';leap.textContent='Pular de novo';
+      [523.25,659.25,783.99,1046.5].forEach((f,j)=>tone(f,.8,j*.085,.11));
+      for(let i=0;i<48;i++){let a=Math.random()*Math.PI*2,v=90+Math.random()*290;particles.push({x:Math.cos(a)*v,y:Math.sin(a)*v-70,r:2+Math.random()*5})}
+    }
+    fx.clearRect(0,0,1600,900);
+    const b=(now-burst)/1000;
+    if(burst&&b<1&&!reduced){
+      fx.globalAlpha=1-b;fx.fillStyle='#ffe59c';
+      for(let p of particles){fx.beginPath();fx.arc(1172+b*p.x,220+b*p.y+205*b*b,p.r*(1-b*.53),0,Math.PI*2);fx.fill()}
+    }
+    if((lift<=0&&t>.12)&&(b>=1||!burst)){
+      land();flying=false;
+      if(!solved){hint.textContent=asks>=2?'Experimente segurar o botão até o robô chegar à estrela.':tried?'Que tal segurar o botão por mais tempo?':'Quase! O que podemos mudar no próximo pulo?';tried=true}
+      return;
+    }
+    loop=requestAnimationFrame(fly)
+  }
+  loop=requestAnimationFrame(fly)
+}
+leap.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();leap.setPointerCapture(e.pointerId);takeoff()});
+for(let t of ['pointerup','pointercancel','lostpointercapture'])leap.addEventListener(t,land);
+leap.addEventListener('contextmenu',e=>e.preventDefault());
+leap.onclick=e=>{if(e.detail===0)takeoff(true)};tip.onclick=revealHint;
+window.addEventListener('blur',()=>{if(held)land()});
+function quiet(){
+  clearTimeout(fadeTimer);stage.classList.remove('idle');
+  if((n!==0||document.fullscreenElement||matchMedia("(display-mode: fullscreen)").matches)&&!menu.open)fadeTimer=setTimeout(()=>{if(!menu.open)stage.classList.add('idle')},2200);
+}
+function hideBar(){
+  if(document.activeElement?.closest('#tools,#controls,#begin'))document.activeElement.blur();
+  clearTimeout(fadeTimer);if(n!==0||document.fullscreenElement)stage.classList.add('idle')
+}
+const items=slides.map((slide,j)=>{
+  const bn=document.createElement('button');bn.innerHTML='<span>'+pad(j+1)+'</span>'+slide.dataset.name;
+  bn.onclick=()=>{menu.close();show(j);quiet()};$('list').appendChild(bn);return bn;
+});
+function show(j){
+  if(j>last){if(n===last)skip();return}
+  if(j<0||j===n)return;
+  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+  $('fallback').hidden=true;clearRain();cancelAnimationFrame(loop);n=j;stage.dataset.n=String(n+1);
+  slides.forEach((slide,i)=>{slide.classList.toggle('on',i===n);slide.inert=i!==n;slide.setAttribute('aria-hidden',String(i!==n));items[i].classList.toggle('active',i===n);items[i].setAttribute('aria-current',i===n?'step':'false')});
+  $('position').innerHTML='<b>'+pad(j+1)+'</b> <span>/ '+pad(slides.length)+'</span>';
+  $('next').hidden=n===last;$('replay').hidden=n!==last;
+  if(slides[n].id==='jump')restartGame();
+  if(n===last)shower();else $('spring').classList.remove('bloom','skip');
+  if(n===0&&hasLoaded)tone(329.63,.7,0,.052);
+  $('live').textContent='Cena '+(n+1)+' de '+slides.length+'. '+slides[n].dataset.name;
+  quiet();
+}
+function nav(d,key=false){show(n+d);if(key)hideBar()}
+function index(){if(menu.open)menu.close();else{quiet();menu.showModal();$('close').focus();menu.scrollTop=0}}
+async function full(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();else throw Error('indisponível')}
+ catch{
+    clearTimeout(helpTimer);$('fallback').textContent='Para tela cheia, use F11 no computador ou vire o celular de lado.';
+    $('fallback').hidden=false;helpTimer=setTimeout(()=>$('fallback').hidden=true,4000);
+  }
+ quiet()
+}
+document.addEventListener('fullscreenchange',()=>{let f=!!document.fullscreenElement;$('full').ariaLabel=f?'Sair da tela cheia':'Tela cheia';$('full').title=$('full').ariaLabel+' (F)';$('corners').setAttribute('d',f?'M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');quiet()});
+$('index').onclick=index;$('close').onclick=()=>menu.close();menu.onclose=()=>{$('index').blur();quiet()};
+$('sound').onclick=e=>{toggleSound();e.currentTarget.blur();quiet()};$('full').onclick=e=>{e.currentTarget.blur();full()};
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('full').hidden=true;
+$('prev').onclick=()=>nav(-1);$('next').onclick=()=>nav(1);
+$('start').onclick=()=>{tone(392,.7,0,.07);nav(1)};
+$('replay').onclick=()=>{shower();hideBar()};
+menu.addEventListener('click',e=>{const box=menu.getBoundingClientRect();if(e.target===menu&&(e.clientX<box.x||e.clientX>box.right||e.clientY<box.y||e.clientY>box.bottom))menu.close()});
+function black(){ $('black').hidden=!$('black').hidden;quiet() }
+$('black').onclick=black;
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ let k=e.key.toLowerCase();
+ if(!$('black').hidden){e.preventDefault();if(!e.repeat)black();return}
+ if(k==='i'||k==='?'){e.preventDefault();if(!e.repeat)index();return}
+ if(menu.open)return;
+ if(k==='tab'){quiet();return}
+ if(k===' '&&slides[n].id==='jump'&&(!e.target.closest('button')||e.target===leap||e.target===tip)){
+   e.preventDefault();if(!e.repeat){e.target.blur();takeoff()}return
+ }
+ if((k==='enter'||k===' ')&&e.target.closest('button'))return;
+ if(e.repeat){if([' ','enter','arrowright','arrowleft','arrowup','arrowdown','pageup','pagedown'].includes(k))e.preventDefault();return}
+ if(['arrowright','arrowdown','pagedown','enter',' '].includes(k)){e.preventDefault();nav(1,true)}
+ else if(['arrowleft','arrowup','pageup','backspace'].includes(k)){e.preventDefault();nav(-1,true)}
+ else if(k==='home'){show(0);quiet()}
+ else if(k==='end'){show(last);hideBar()}
+ else if(k==='f')full();
+ else if(k==='s'){toggleSound();quiet()}
+ else if(k==='b')black();
+ else if(k==='r'&&n===last){shower();hideBar()}
+});
+document.addEventListener('keyup',e=>{if(e.key===' '&&held)land()});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')quiet()},{passive:true});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,nav')||e.button!==0||!e.isPrimary){down=null;return}down=[e.clientX,e.clientY,e.pointerType];quiet()});
+stage.addEventListener('pointercancel',()=>down=null);
+stage.addEventListener('pointerup',e=>{
+  if(!down||e.target.closest('button,nav'))return;
+  const [x,y,kind]=down;down=null;
+  const dx=e.clientX-x,dy=e.clientY-y;
+  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4)nav(dx>0?-1:1);
+  else if(Math.abs(dx)<10&&Math.abs(dy)<10){
+    if(kind!=='mouse'||slides[n].id==='jump'||n===last){quiet();return}
+    const rect=stage.getBoundingClientRect();nav(n&&x<rect.x+rect.width*.21?-1:1)
+  }
+});
+show(0);hasLoaded=true;
+})();
+
+</script>
+<!--
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body></html>
