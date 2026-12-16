@@ -465,7 +465,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 /* Living landscape, no WebGL or remote libraries. */
 #front .land,#sky .land{transform:scale(1.024) translate(var(--view-x,0%),var(--view-y,0%));transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 #ground .vale-lupa{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-#sky .vale-weather-live{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#0003 31%,#000 65%)}
+#sky .vale-weather-live{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mask-image:linear-gradient(90deg,#0002,#0005 29%,#000c 49%,#000 65%)}
 #sky .valley-rain{display:none}
 #sky .valley-weather-action{right:6.8%;bottom:14%;align-items:stretch;flex-direction:column;gap:1cqw;width:27cqw}
 #sky .valley-weather-action:not(:has(.vale-controls:not([hidden]))){width:auto;bottom:20%}
@@ -475,10 +475,16 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 #sky .vale-range input{flex:1;min-width:0;accent-color:#ffda8e;cursor:pointer;height:1.1cqw}
 #sky .vale-controls small{font-size:1.07cqw;display:block;margin-top:.7cqw;color:#d6e0e5}
 @property --enigma-reveal{syntax:"<percentage>";initial-value:0%;inherits:false}
-#spring.bloom #blossom{mask-image:linear-gradient(to top,#000 0%,#000 var(--enigma-reveal),transparent calc(var(--enigma-reveal) + 24%));opacity:1;animation:enigmaFlora 5.4s 3.4s both;transition:none}
+#spring.bloom #blossom{mask-image:linear-gradient(to top,#000 0%,#000 var(--enigma-reveal),transparent calc(var(--enigma-reveal) + 24%));opacity:1;animation:enigmaFlora 3.65s 6.15s both;transition:none}
+#spring.bloom:not(.skip) #storm{animation:storm 7.2s ease-in-out both}
 @keyframes enigmaFlora{from{--enigma-reveal:-24%}to{--enigma-reveal:100%}}
 #spring.skip #blossom{mask-image:none;animation:none;opacity:1}
 @media(prefers-reduced-motion:reduce){#front .land,#sky .land{transform:none}#spring.bloom #blossom{mask-image:none;animation:none;opacity:1}}
+
+/* A tempestade toma corpo diante da plateia, sem flashes bruscos. */
+#sky .valley-weather-shade{background:linear-gradient(180deg,#142638ad 0%,#35495b69 42%,#23394b96 80%,#1b2735aa 100%);transition:opacity 1.7s ease}
+#sky.valley-weather-open.valley-storm-active .valley-weather-shade{opacity:1}
+#sky.valley-weather-open:not(.valley-storm-active) .valley-weather-shade{opacity:.48;transition:opacity 2.5s ease}
 
 </style>
 </head>
@@ -517,7 +523,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
  <img class="land" src="passagem.webp" alt="Pintura de uma passagem em uma escola, aberta para uma sala de aula iluminada, com estudantes ao longe."><div class="tint"></div>
  <div class="copy">
   <h2>O que um ambiente<br>nos permite <em>enxergar?</em></h2>
-  <p class="narration">O educador Ken Robinson usou essa história para falar das condições que favorecem o desenvolvimento humano.</p>
+  <p class="narration">O mistério do vale nos leva a uma pergunta: quanto do que vemos depende das condições do ambiente?</p>
   <p class="wonder">E na escola? O que conseguimos conhecer de cada criança quando todos aprendem sob as mesmas condições?</p>
  </div>
 </section>
@@ -577,7 +583,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 </section>
 <section data-name="Aprender a aprender" class="slide" id="jump" data-phase="goal">
  <img class="land" alt="Um pequeno robô de papelão está embaixo de uma estrela." src="noite.webp"><div class="tint"></div>
- <div class="copy"><p class="eyebrow">Autorregulação da aprendizagem · Paul Pintrich</p>
+ <div class="copy"><p class="eyebrow">Autorregulação da aprendizagem</p>
  <h2>Como alcançar<br><i class="hand">a estrela?</i></h2>
  <p id="hint" role="status">Aperte a barra de espaço ou toque em Pular.</p>
  <div class="playrow"><button class="solid" id="leap" aria-describedby="hint">Pular</button><button id="tip">Quero uma pista</button></div>
@@ -589,12 +595,12 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <section data-name="Um novo papel para o educador" class="slide" id="mentor">
  <img class="land" alt="Educador escuta uma aluna explicando como construiu seu robô de papelão." src="ouvir.webp"><div class="tint"></div>
  <div class="copy"><p class="eyebrow">Um novo papel para o educador</p><h2>Me mostra<br>como você<br><i class="hand">pensou?</i></h2>
- <p class="qualities">Empatia<br>Congruência e autenticidade<br>Aceitação positiva incondicional</p><p class="name">Carl Rogers · <cite>Liberdade para aprender</cite></p></div>
+ <p class="qualities">Empatia<br>Congruência e autenticidade<br>Aceitação positiva incondicional</p></div>
 </section>
 <section data-name="Autonomia e convivência" class="slide" id="circle">
  <img class="land" alt="Crianças discutem juntas suas regras e seu sistema de pontos." src="combinados.webp"><div class="tint"></div>
 
- <div class="copy"><p class="eyebrow">Motivação e autonomia · Ryan e Deci</p><h2>Uma regra,<br><em>dois motivos.</em></h2>
+ <div class="copy"><p class="eyebrow">Motivação e autonomia</p><h2>Uma regra,<br><em>dois motivos.</em></h2>
  <p class="rule">Regra do grupo: escutar quem está falando.</p>
  <p class="ruleQuestion">Por que vocês fariam isso?</p>
  <div class="motives">
@@ -668,7 +674,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <dialog id="menu" aria-labelledby="menuTitle">
  <button id="close" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  <h2 id="menuTitle">O enigma do vale perdido</h2><div id="list"></div>
- <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na investigação, selecione as pistas com <kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd>; na cena da tempestade, use <kbd>R</kbd> para observar a chuva. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
+ <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na investigação, selecione as pistas com <kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd>; na cena da tempestade, a chuva começa automaticamente; use <kbd>R</kbd> para repeti-la. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
  <p class="keys">No celular, toque nos controles ou deslize para mudar de cena. No computador, mova o mouse para ver os controles.</p>
  <details><summary>A proposta da Escola Legal</summary>
  <p>Como criar condições para que crianças com altas habilidades ou superdotação desenvolvam suas possibilidades emocionais, intelectuais e criativas?</p>
@@ -678,9 +684,9 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
  <p>Na mostra, experimente perguntar a uma criança: <strong>“Me mostra como você pensou?”</strong></p>
  </details>
  <details><summary>Referências e imagens</summary>
- <p>O Vale da Morte é um local real. A floração de 2005, lembrada na palestra <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">How to escape education's death valley</a> de Ken Robinson (2013), ilustra a influência das condições de desenvolvimento. Veja também a explicação do <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> sobre o fenômeno natural. As pinturas são ilustrações produzidas com apoio de IA; não são fotografias de pessoas, eventos ou lugares específicos.</p>
+ <p>O Vale da Morte é um local real. A floração de 2005 ilustra a influência das condições ambientais sobre o desenvolvimento da vida. Veja a explicação do <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> sobre o fenômeno natural. As pinturas são ilustrações produzidas com apoio de IA; não são fotografias de pessoas, eventos ou lugares específicos.</p>
  <p>Machado, Nilton Marcos Lício (2005). <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar.</cite> UNICAMP. Foram entrevistados 30 alunos do ensino médio em 2003. A frase na cena 7 é de um participante anônimo (p. 119). As relações discutidas no trabalho são interpretativas e não demonstram causalidade. A pesquisa não foi específica sobre AH/SD.</p>
- <p>Rogers, Carl (1969). <cite>Freedom to Learn.</cite> Pintrich, Paul R. (2004). <a href="https://doi.org/10.1007/s10648-004-0006-x" target="_blank" rel="noopener noreferrer">A conceptual framework for assessing motivation and self-regulated learning</a>. Ryan, Richard M. e Deci, Edward L. (2020). <a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/06/2020_RyanDeci_IntrinsicandExtrinsic.pdf" target="_blank" rel="noopener noreferrer">Intrinsic and extrinsic motivation from a self-determination theory perspective</a>. O desafio do robô é um exemplo interativo criado para a apresentação.</p>
+ <p>As experiências interativas sobre aprendizagem e convivência são exemplos ilustrativos concebidos para esta apresentação.</p>
  </details>
 </dialog>
 <noscript>Ative o JavaScript no navegador para apresentar a história interativa.</noscript>
@@ -715,37 +721,69 @@ function tone(pitch,duration,wait=0,level=.10,glide=0){
 }
 function harmony(){[261.626,392,493.883,587.33,783.991].forEach((f,i)=>tone(f,2.25,i*.18,.087))}
 function rainAudio(t0=0){
-  if(!sound||t0>=8||rainNode||reduced)return;
+  if(!sound||t0>=6.15||rainNode||reduced)return;
   const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),samples=buf.getChannelData(0);
   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
   const s=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain(),now=ac.currentTime;
   s.buffer=buf;s.loop=true;filter.type='lowpass';filter.frequency.value=2450;
-  g.gain.value=0;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.22,now+Math.max(.05,2.4-t0));
-  if(t0<4.6)g.gain.setValueAtTime(.22,now+4.6-t0);g.gain.linearRampToValueAtTime(0,now+8.2-t0);
-  s.connect(filter);filter.connect(g);g.connect(output);s.start();s.stop(now+8.45-t0);rainNode=s;
+  g.gain.value=0;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.22,now+Math.max(.05,1.5-t0));
+  if(t0<4.4)g.gain.setValueAtTime(.22,now+4.4-t0);g.gain.linearRampToValueAtTime(0,now+6.15-t0);
+  s.connect(filter);filter.connect(g);g.connect(output);s.start();s.stop(now+6.3-t0);rainNode=s;
 }
 function clearRain(){if(rainNode){try{rainNode.stop()}catch(e){}rainNode=null}cancelAnimationFrame(frame);clearTimeout(timeout)}
 function paint(id){
  const canvas=$(id);canvas.width=1600;canvas.height=900;return canvas.getContext("2d");
 }
 function shower(){
-  const s=$('spring'),c=paint('rain');clearRain();s.classList.remove('skip','bloom');void s.offsetWidth;s.classList.add('bloom');
+  const s=$('spring'),c=paint('rain');clearRain();
+  // Rain recedes completely before the same valley starts to bloom.
+  s.classList.remove('skip','bloom');void s.offsetWidth;s.classList.add('bloom');
   sceneStart=performance.now();
   if(reduced){s.classList.add('skip');return}
-  const drops=Array.from({length:350},()=>({x:Math.random()*1790,y:Math.random()*1000,len:12+Math.random()*26,v:710+Math.random()*670,d:Math.random()*.72+.18}));
-  rainAudio();timeout=setTimeout(()=>{if(n===last) harmony()},6800);
+  const rainLayers=[
+    {count:495,length:19,variance:27,speed:460,variation:250,width:1.25,opacity:.33,depth:.62},
+    {count:388,length:31,variance:40,speed:690,variation:360,width:1.9,opacity:.49,depth:.88},
+    {count:172,length:54,variance:53,speed:1050,variation:540,width:3.15,opacity:.68,depth:1.13}
+  ].map(layer=>({
+    ...layer,
+    drops:Array.from({length:layer.count},()=>({
+      x:Math.random()*2070,y:Math.random()*1220,
+      length:layer.length+Math.random()*layer.variance,
+      speed:layer.speed+Math.random()*layer.variation
+    }))
+  }));
+  const soft=(x)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  rainAudio();timeout=setTimeout(()=>{if(n===last) harmony()},7300);
   function fall(now){
-    let t=(now-sceneStart)/1000;c.clearRect(0,0,1600,900);
-    if(t>7.9||n!==last)return;
-    let amount=Math.min(1,t/2.8,(7.9-t)/3.6);
-    c.lineCap='round';c.strokeStyle='#cde9f2';
-    for(let i=0;i<drops.length*amount;i++){
-      const r=drops[i],y=(r.y+t*r.v)%1000-60,x=(r.x-y*.13+1790)%1790-75;
-      c.globalAlpha=r.d*amount*.57;c.lineWidth=r.d*1.6;
-      c.beginPath();c.moveTo(x,y);c.lineTo(x-r.len*.13,y+r.len);c.stroke();
+    const t=(now-sceneStart)/1000;
+    c.globalAlpha=1;c.clearRect(0,0,1600,900);
+    if(t>=6.15||n!==last)return;
+    const amount=soft(t/1.5)*soft((6.15-t)/1.55);
+    // A translucent rain veil gives the far and near streaks different depth.
+    const mist=c.createLinearGradient(0,230,0,900);
+    mist.addColorStop(0,'rgba(142,177,195,0)');
+    mist.addColorStop(.42,'rgba(153,184,198,.13)');
+    mist.addColorStop(.8,'rgba(170,192,200,.055)');
+    mist.addColorStop(1,'rgba(182,202,208,0)');
+    c.globalAlpha=amount;c.fillStyle=mist;c.fillRect(0,0,1600,900);
+    c.lineCap='round';
+    const wind=.24+.07*Math.sin(t*1.45);
+    for(const layer of rainLayers){
+      const slant=wind*layer.depth;
+      c.lineWidth=layer.width;
+      c.strokeStyle='#e3f3ff';c.globalAlpha=layer.opacity*amount;
+      // Batch every depth layer into one path to keep the rain smooth on weaker laptops.
+      c.beginPath();
+      for(const r of layer.drops){
+        const y=(r.y+t*r.speed)%1220-155;
+        const x=((r.x+layer.depth*r.speed*(.24*t+.07*(1-Math.cos(t*1.45))/1.45))%2070)-255;
+        c.moveTo(x,y);c.lineTo(x+r.length*slant,y+r.length);
+      }
+      c.stroke();
     }
     c.globalAlpha=1;frame=requestAnimationFrame(fall)
-  }frame=requestAnimationFrame(fall)
+  }
+  frame=requestAnimationFrame(fall)
 }
 window.addEventListener('resize',()=>quiet());
 function skip(){clearRain();$('spring').classList.add('skip');paint('rain')}
@@ -960,16 +998,17 @@ show(0);hasLoaded=true;
   }
   rain.append(frag);
   sky.classList.add('valley-interactive');
-  let stormTimeout = 0;
+  let stormTimeout = 0, autoRain = 0;
   function showWeather() {
     if (!sky.classList.contains('on')) return;
+    clearTimeout(autoRain);
     sky.classList.add('valley-weather-open');
     sky.classList.add('valley-storm-active');
     weatherButton.setAttribute('aria-pressed', 'true');
     weatherButton.setAttribute('aria-label', 'Rever a chuva');
     weatherButton.lastElementChild.textContent = 'Rever a chuva';
     clearTimeout(stormTimeout);
-    stormTimeout = setTimeout(() => sky.classList.remove('valley-storm-active'), 7800);
+    stormTimeout = setTimeout(() => sky.classList.remove('valley-storm-active'), 12000);
   }
   weatherButton.addEventListener('click', showWeather);
   // Keep the audience's observations when navigating back, reset only on return to the cover.
@@ -988,13 +1027,29 @@ show(0);hasLoaded=true;
     weatherButton.setAttribute('aria-label', 'Observar a chuva');
     weatherButton.lastElementChild.textContent = 'Observar a chuva';
     clearTimeout(stormTimeout);
+    clearTimeout(autoRain);
   }
+
+  let wasSkyOn = false;
   const observer = new MutationObserver(records => {
     if (records.some(record => record.target === cover) && cover.classList.contains('on')) reset();
-    if (!sky.classList.contains('on') && sky.classList.contains('valley-storm-active')) {
-      sky.classList.remove('valley-storm-active');
-      clearTimeout(stormTimeout);
+    const skyOn = sky.classList.contains('on');
+    if (skyOn && !wasSkyOn) {
+      sky.classList.remove('valley-weather-open','valley-storm-active');
+      weatherButton.setAttribute('aria-pressed','false');
+      weatherButton.setAttribute('aria-label','Observar a chuva');
+      weatherButton.lastElementChild.textContent='Observar a chuva';
+      clearTimeout(autoRain);
+      autoRain = setTimeout(showWeather, 1050);
     }
+    if (!skyOn) {
+      clearTimeout(autoRain);
+      if (sky.classList.contains('valley-storm-active')) {
+        sky.classList.remove('valley-storm-active');
+        clearTimeout(stormTimeout);
+      }
+    }
+    wasSkyOn=skyOn;
   });
   if (cover) observer.observe(cover, {attributes:true, attributeFilter:['class']});
   observer.observe(sky, {attributes:true, attributeFilter:['class']});
@@ -1200,31 +1255,44 @@ show(0);hasLoaded=true;
  weather.width=1600;weather.height=900;weather.className="vale-weather-live";weather.setAttribute("aria-hidden","true");sky.prepend(weather);
  const c=weather.getContext("2d"),action=sky.querySelector(".valley-weather-action"),weatherBtn=sky.querySelector("#valley-weather-button");
  const knobs=document.createElement("div");knobs.className="vale-controls";knobs.hidden=true;
- knobs.innerHTML='<label for="valeIntensity">Intensidade da chuva</label><div class="vale-range"><span>Fraca</span><input type="range" id="valeIntensity" min="1" max="5" step="1" value="3" aria-label="Intensidade ilustrativa da chuva"><span>Forte</span></div><small>Movimente o cursor para mudar o vento.</small>';
+ knobs.innerHTML='<label for="valeIntensity">Intensidade da chuva</label><div class="vale-range"><span>Fraca</span><input type="range" id="valeIntensity" min="1" max="5" step="1" value="4" aria-label="Intensidade ilustrativa da chuva"><span>Forte</span></div><small>Movimente o cursor para mudar o vento.</small>';
  action.append(knobs);
- const slider=knobs.querySelector("input");let wind=-.12,energy=3,anim=0,last=0,active=false;
- let drops=Array.from({length:530},()=>({x:Math.random()*1800-100,y:Math.random()*960-60,z:Math.random()*.75+.22,len:11+Math.random()*35,speed:550+Math.random()*1400}));
+
+ const slider=knobs.querySelector("input");let wind=-.25,energy=4,anim=0,last=0,active=false,amount=0;
+ slider.value="4";
+ const drops=Array.from({length:960},()=>({x:Math.random()*1940-170,y:Math.random()*1060-80,z:Math.random()*.82+.18,len:27+Math.random()*61,speed:870+Math.random()*1600}));
+ const splashes=Array.from({length:45},()=>({x:Math.random()*1530+35,y:620+Math.random()*255,offset:Math.random()*1.5,r:3+Math.random()*5}));
  function draw(now){
-  const dt=Math.min(.035,Math.max(0,(now-last)/1000));last=now;c.clearRect(0,0,1600,900);
-  if(!sky.classList.contains("on")||(!active&&!sky.classList.contains("valley-storm-active"))){anim=0;return}
-  const n=Math.round(energy/5*drops.length);
+  const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now;c.clearRect(0,0,1600,900);
+  if(!sky.classList.contains("on")||!sky.classList.contains("valley-weather-open")){anim=0;return}
+  const storm=sky.classList.contains("valley-storm-active");
+  const target=reduced?energy/5:(active||storm?energy/5:.13);
+  amount=reduced?target:amount+(target-amount)*Math.min(1,dt*1.65);
+  const haze=c.createLinearGradient(0,240,0,900);
+  haze.addColorStop(0,"rgba(131,166,188,0)");haze.addColorStop(.66,"rgba(165,187,196,"+(amount*.09)+")");haze.addColorStop(1,"rgba(193,210,220,"+(amount*.16)+")");
+  c.fillStyle=haze;c.fillRect(0,0,1600,900);
+  const n=Math.round(amount*drops.length);
+  c.lineCap="round";
   for(let j=0;j<n;j++){
    const p=drops[j];p.y+=p.speed*dt;p.x+=p.speed*wind*dt;
-   if(p.y>950){p.y=-70-Math.random()*70;p.x=Math.random()*1750-75}
-   if(p.x>1750)p.x=-120;else if(p.x<-150)p.x=1720;
-   c.strokeStyle="rgba(218,237,248,"+(.11+p.z*.42)+")";c.lineWidth=p.z*2.3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+p.len*wind,p.y+p.len);c.stroke();
+   if(p.y>970){p.y=-90-Math.random()*90;p.x=Math.random()*1900-150}
+   if(p.x>1780)p.x=-165;else if(p.x<-180)p.x=1750;
+   c.strokeStyle="rgba(220,239,250,"+(.21+p.z*.53)+")";
+   c.lineWidth=.9+p.z*2.1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+p.len*wind,p.y+p.len);c.stroke();
   }
-  if(!reduced)anim=requestAnimationFrame(draw);
+  // Brief ripples on the foreground are stylized rain impacts, not measured weather data.
+  for(const p of splashes){const t=((now/1000+p.offset)%1.5)/1.5;if(t>.46||amount<.18)continue;const q=t/.46;c.strokeStyle="rgba(218,237,247,"+(amount*(1-q)*.44)+")";c.lineWidth=1.25;c.beginPath();c.ellipse(p.x,p.y,p.r*(.45+q),p.r*(.18+q*.23),0,0,Math.PI*2);c.stroke()}
+  if(!reduced)anim=requestAnimationFrame(draw);else anim=0;
  }
  function start(){active=true;if(!anim){last=performance.now();draw(last)}}
- function end(){active=false;cancelAnimationFrame(anim);anim=0;c.clearRect(0,0,1600,900)}
+ function end(){active=false;amount=0;cancelAnimationFrame(anim);anim=0;c.clearRect(0,0,1600,900)}
  weatherBtn.addEventListener("click",()=>{knobs.hidden=false;active=false;if(!anim){last=performance.now();draw(last)}});
  slider.addEventListener("input",()=>{energy=Number(slider.value);sky.classList.add("valley-storm-active");start()});
  for(const event of ["pointerdown","pointerup"])slider.addEventListener(event,e=>e.stopPropagation());
  slider.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","PageUp","PageDown"].includes(e.key))e.stopPropagation();else if(e.key==="Escape")slider.blur()});
  sky.addEventListener("pointermove",e=>{
   if(!sky.classList.contains("valley-weather-open")||e.target.closest("button,input,.vale-controls"))return;
-  const b=sky.getBoundingClientRect();wind=(e.clientX-b.left)/b.width*.9-.45;
+  const b=sky.getBoundingClientRect();wind=(e.clientX-b.left)/b.width*1.15-.575;
  });
  const obs=new MutationObserver(()=>{
   if(!sky.classList.contains("on")){end()}
