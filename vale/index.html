@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#232428">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Uma história interativa da Escola Legal sobre altas habilidades, a vontade de aprender e a alegria de encontrar quem queira descobrir junto.">
-<title>O vale sem nome | Escola Legal</title>
+<meta name="description" content="Uma apresentação de Nilton Machado sobre as condições que favorecem o desenvolvimento emocional, intelectual e criativo das crianças na Escola Legal.">
+<title>As condições para florescer | Escola Legal</title>
 <link rel="icon" href="data:,">
 <style>
 @font-face{font-family:DM;src:url("DMSans_700Bold.woff") format("woff");font-weight:700;font-display:swap}
@@ -153,89 +153,214 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
   .idle #tools,.idle #controls,.idle #begin{opacity:1;pointer-events:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#spring.bloom #blossom,#spring.bloom .copy,#spring.bloom .finalShade{opacity:1}}
+
+/* Presentation redesign: a single visual argument in 13 scenes. */
+#front .tint{background:linear-gradient(90deg,#08121de0 1%,#0c162ab3 31%,#0f1a2659 55%,transparent 82%)}
+#front .copy{top:19.7%;left:6%;max-width:66%}
+#front h1{font-size:6.85cqw;line-height:.96;letter-spacing:-.06em}
+#front h1 .hand{font-size:1.13em;transform:rotate(-2deg);margin-top:.045em;margin-bottom:.24em}
+#front .subtitle{font-size:2.18cqw;max-width:47cqw;color:#f4f1e9;line-height:1.25;margin-bottom:1.35cqw}
+#front .byline{font-size:1.48cqw}
+#front .place{position:absolute;right:5%;bottom:7.6%;text-align:right;font-size:1.4cqw;letter-spacing:.035em;color:#f7f3e9;text-shadow:0 1px 10px #000}
+.eyebrow{font-size:1.45cqw;font-weight:700;letter-spacing:.05em;line-height:1.2;color:var(--gold);margin-bottom:1.35cqw}
+.panelTitle{font-size:4.36cqw;line-height:1.07}
+#rhythm .tint{background:linear-gradient(180deg,#111a27f8 0%,#15202aeb 12%,#111a27ca 31%,transparent 60%,#11192123 68%,#111921e8 100%)}
+#rhythm .copy{top:6.5%;left:5.1%;width:89.8%;max-width:90%}
+#rhythm h2{font-size:4.45cqw;line-height:1.05}
+#rhythm .clockline{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;text-align:center;gap:1.9cqw;font-size:1.55cqw;margin-top:2.3cqw;padding:0 0 1.15cqw;color:#f1eee7}
+.clockline:after{content:"";position:absolute;bottom:.25cqw;left:5%;right:5%;height:.23cqw;background:#f4d78cb0;border-radius:99px}
+.clockline span{position:relative}
+.clockline span:after{content:"";width:.72cqw;height:.72cqw;border:2px solid #f5d98b;background:#202d3b;border-radius:50%;position:absolute;left:50%;bottom:-1.48cqw;transform:translateX(-50%);z-index:1}
+.clockline span:nth-child(2){color:var(--gold);font-weight:700}
+#rhythm.on .clockline:before{content:"";position:absolute;left:5%;bottom:.25cqw;height:.23cqw;z-index:2;background:#ffde84;animation:clockMove 2.9s ease-out both;border-radius:99px;box-shadow:0 0 .9cqw #f7c54b}
+@keyframes clockMove{from{width:0}to{width:90%}}
+.voices{position:absolute;left:5.2%;right:5.2%;bottom:10%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw}
+.voices p{padding:1.3cqw 1.05cqw;background:#15202bed;border-top:.21cqw solid #e8c777;color:#fff9e8;font-size:1.84cqw;line-height:1.24;box-shadow:0 .4cqw 2cqw #0004;text-align:center;min-height:5.1cqw;display:flex;align-items:center;justify-content:center}
+#rhythm.on .voices p{animation:entra .6s ease-out both}#rhythm.on .voices p:nth-child(1){animation-delay:.45s}#rhythm.on .voices p:nth-child(2){animation-delay:1.25s}#rhythm.on .voices p:nth-child(3){animation-delay:2s}
+#diff .tint{background:linear-gradient(90deg,#111a24e8 0%,#14212fc9 41%,#15212b50 62%,transparent 84%)}
+#diff .copy{top:11.5%;left:5.9%;width:52%}
+#diff h2{font-size:4.3cqw;line-height:1.06;letter-spacing:-.048em;margin-bottom:2.9cqw}
+#diff .examples{display:flex;flex-direction:column;gap:1.25cqw;margin-bottom:2.1cqw}
+#diff .examples p{font-size:1.95cqw;line-height:1.27;padding-left:1.05cqw;border-left:.21cqw solid #ddc183;color:#f9f7f2}
+#diff .examples small{font-size:1.55cqw;color:#c9d4dc;display:block;margin-bottom:.26cqw}
+#diff .question{font-size:1.65cqw;color:#ffdd8d;line-height:1.24;font-weight:700}
+#diff.on .examples p{animation:entra .55s ease-out both}#diff.on .examples p:nth-child(2){animation-delay:.45s}#diff.on .examples p:nth-child(3){animation-delay:.9s}
+#voice .tint{background:linear-gradient(90deg,#10212ce3,#0e1a26c7 46%,#111c2850 64%,transparent 87%)}
+#voice .copy{top:9%;left:5.8%;width:58%}
+#voice .eyebrow{margin-bottom:1.3cqw}
+#voice blockquote{font-size:3.52cqw;letter-spacing:-.045em;line-height:1.13;text-indent:-.35em;width:48cqw}
+#voice figcaption{font-size:1.33cqw;margin-top:1.2cqw;line-height:1.4;color:#e0e3e6}
+#voice .linkTitle{font-size:1.35cqw;color:#f4d78c;font-weight:700;margin-top:2cqw;margin-bottom:.7cqw}
+.perception{display:grid;grid-template-columns:1fr .22fr 1fr .22fr 1fr;align-items:center;gap:.35cqw;width:56.6cqw}
+.perception .step{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #f7edd37a;background:#142232ed;border-radius:.6cqw;min-height:5.4cqw;padding:.7cqw;font-size:1.62cqw;font-weight:700;line-height:1.14}
+.perception .arrow{font-size:2.6cqw;color:#eac879;text-align:center}
+#voice .note{font-size:1.14cqw;color:#cdd7df;line-height:1.22;margin-top:.75cqw;max-width:52cqw}
+#voice.on .perception>*{animation:entra .5s ease-out both}#voice.on .perception>*:nth-child(2){animation-delay:.35s}#voice.on .perception>*:nth-child(3){animation-delay:.6s}#voice.on .perception>*:nth-child(4){animation-delay:.85s}#voice.on .perception>*:nth-child(5){animation-delay:1.1s}
+#ideal .tint{background:linear-gradient(90deg,#111b26e8,#182534ce 37%,#19263754 61%,transparent 82%)}
+#ideal .copy{top:13%;left:6%;width:52%}
+#ideal h2{font-size:4.8cqw;margin-bottom:2.5cqw}
+#ideal .wishes{display:grid;gap:1.2cqw}
+#ideal .wishes p{font-size:2.18cqw;color:#f8f6ee;line-height:1.18;font-weight:700;display:flex;gap:.85cqw;align-items:flex-start}
+#ideal .wishes p:before{content:"";display:inline-block;flex:none;width:.47cqw;height:.47cqw;border-radius:50%;background:#f4d78c;margin-top:.73cqw}
+#ideal .source{font-size:1.29cqw;color:#c8d0db;line-height:1.3;margin-top:2.3cqw}
+#ideal .question{margin-top:2.1cqw;font-size:2.5cqw;color:var(--gold)}
+#needs{background:radial-gradient(ellipse 105% 75% at 60% 0%,#28394a,#19232d 65%,#171e26)}
+#needs .copy{top:7.8%;left:5.1%;width:89.8%}
+#needs h2{font-size:4.28cqw;text-align:center}
+.needGrid{position:absolute;left:4.9%;right:4.9%;top:23%;bottom:11%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.32cqw}
+.need{overflow:hidden;position:relative;border-radius:.65cqw;border:1px solid #bba47c85;background:#18222c;box-shadow:0 .2cqw 2cqw #0003;display:flex;flex-direction:column}
+.need img{width:100%;height:52%;object-fit:cover;object-position:center}
+.need .words{padding:1.15cqw 1.13cqw;min-height:46%;display:flex;flex-direction:column}
+.need h3{margin:0 0 .62cqw;font-size:2.5cqw;letter-spacing:-.045em;line-height:1;color:#f4d78c}
+.need p{font-size:1.64cqw;line-height:1.36;color:#f9f7f1}
+.need small{font-size:1.22cqw;color:#d1d6dc;margin-top:.65cqw;line-height:1.2}
+#needs.on .need{animation:entra .6s ease-out both}#needs.on .need:nth-child(1){animation-delay:.25s}#needs.on .need:nth-child(2){animation-delay:.65s}#needs.on .need:nth-child(3){animation-delay:1.05s}
+#table .copy{top:5.7%;left:5%;width:90%;text-align:center}#table h2{font-size:4.28cqw}
+#table .sub{font-size:1.67cqw;color:#e5e7e5;margin-top:1.2cqw}
+#table .tint{background:linear-gradient(180deg,#17232be0,transparent 32%,transparent 70%,#18252c34 100%)}
+#table .projectLabels{position:absolute;bottom:9%;left:4.5%;right:4.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;text-align:center}
+#table .projectLabels span{background:#121d29e6;padding:.8cqw .5cqw;border-radius:.42cqw;font-size:1.65cqw;font-weight:700;line-height:1.16;border:1px solid #cfbe8c60;color:#f6e3b0}
+#table.on .projectLabels{animation:entra .8s 3.9s both}
+#jump .tint{background:linear-gradient(90deg,#102030ac,#12213036 52%,transparent 59%)}
+#jump .copy{top:7.6%;left:5.7%;width:48%;max-width:48%}
+#jump .eyebrow{font-size:1.43cqw;margin-bottom:.62cqw}
+#jump h2{font-size:3.65cqw;line-height:1.04;margin-bottom:1cqw}
+#jump h2 .hand{font-size:1.2em}
+#jump #hint{font-size:1.62cqw;width:45cqw;min-height:3.9cqw;margin-top:.85cqw;line-height:1.19}
+#jump .playrow{margin-top:.85cqw;gap:1.65cqw}
+#jump #leap{font-size:1.52cqw}#jump #tip{font-size:1.42cqw}
+#jump .process{margin-top:1.63cqw;border-top:1px solid #b8c2c879;padding-top:1cqw}
+#jump .process h3{font-size:1.17cqw;text-transform:none;letter-spacing:.035em;color:#b7c8d6;margin:0 0 .65cqw;font-weight:700}
+#jump .process ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.49cqw}
+#jump .phase{font-size:1.59cqw;line-height:1.22;display:flex;align-items:center;gap:.85cqw;color:#c7d2dc}
+#jump .phase b{font-variant-numeric:tabular-nums;min-width:1.65cqw;font-size:1.3cqw;color:#baccd7}
+#jump[data-phase="goal"] .phase[data-for="goal"],#jump[data-phase="test"] .phase[data-for="test"],#jump[data-phase="adjust"] .phase[data-for="adjust"],#jump[data-phase="help"] .phase[data-for="help"],#jump[data-phase="reflect"] .phase[data-for="reflect"]{color:#ffe1a2;font-weight:700}
+#jump[data-phase="goal"] .phase[data-for="goal"] b,#jump[data-phase="test"] .phase[data-for="test"] b,#jump[data-phase="adjust"] .phase[data-for="adjust"] b,#jump[data-phase="help"] .phase[data-for="help"] b,#jump[data-phase="reflect"] .phase[data-for="reflect"] b{color:var(--gold)}
+#jump .think{font-size:1.36cqw;color:#ffe9b2;line-height:1.23;margin-top:1.02cqw;min-height:2.1cqw}
+#mentor .tint{background:linear-gradient(90deg,#111a28f2,#17222bcf 28%,#17202b70 42%,transparent 56%)}
+#mentor .copy{top:11.2%;left:5.3%;width:44%}
+#mentor .eyebrow{margin-bottom:1.4cqw}
+#mentor h2{font-size:4.5cqw}
+#mentor .qualities{font-size:1.67cqw;line-height:1.52;color:#f0eee8;margin-top:2.3cqw;max-width:36cqw}
+#mentor .name{font-size:1.2cqw;color:#c3cdd6;line-height:1.25;margin-top:1.35cqw}
+#circle .tint{background:linear-gradient(90deg,#14212df0,#18232eca 32%,#14202a76 46%,transparent 61%)}
+#circle .copy{top:10.5%;left:5.25%;width:46%}
+#circle h2{font-size:3.45cqw;line-height:1.1}
+#circle .hand{font-size:1.28em;margin-top:.08em}
+#circle .motives{margin-top:2.3cqw;display:grid;gap:.8cqw;width:34cqw}
+#circle .motives p{font-size:1.62cqw;line-height:1.24;padding:.74cqw .89cqw;border:1px solid #f3edd264;background:#16222ce6;border-radius:.38cqw}
+#circle .motives p small{display:block;font-size:1.14cqw;color:#c8d0d6;margin-bottom:.25cqw}
+#circle .motives p em{font-weight:700}
+#expo .tint{background:linear-gradient(180deg,#101820ed,#101c26bd 17%,transparent 46%,transparent 65%,#0c1624d1 100%)}
+#expo .copy{top:5.2%;left:4%;width:92%;text-align:center}
+#expo h2{font-size:4.95cqw}#expo .hand{font-size:1.28em;margin-left:.1em}
+#expo .subtitle{font-size:1.65cqw;line-height:1.25;color:#f1ede4;margin-top:.85cqw}
+#expo .observations{position:absolute;bottom:10.3%;left:5%;right:5%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw;text-align:center}
+#expo .observations p{font-size:1.67cqw;font-weight:700;color:#fff4d3;background:#101b26e8;padding:.95cqw .5cqw;border-top:.19cqw solid #e3c36f}
+#personal .tint{background:linear-gradient(90deg,#111d29e8,#151f2bba 31%,#101a254d 51%,transparent 70%)}
+#personal .copy{top:20.7%;left:6%;width:54%}
+#personal .memory{font-size:1.6cqw;color:#f1e5c7;margin-top:2.2cqw;line-height:1.37;width:37cqw}
+#spring .finalShade{background:linear-gradient(90deg,#0c1825e0,#0c1825a0 36%,#17242c3c 57%,transparent 77%)}
+#spring .copy{top:17%;left:6%;width:55%}
+#spring h2{font-size:5.6cqw}
+#spring .wish{font-size:2cqw;line-height:1.32;margin-top:1.8cqw;color:#f4f4e9;max-width:39cqw}
+#spring .byline{font-size:1.52cqw;margin-top:2.1cqw}
+#spring .phenomenon{opacity:0;position:absolute;bottom:7.5%;right:5%;color:#f9f2e4;font-size:1.3cqw;text-shadow:0 1px 5px black;font-weight:700}
+#spring.bloom .phenomenon{opacity:1;transition:opacity 1.4s ease 9.6s}#spring.skip .phenomenon{opacity:1}
+@media(max-aspect-ratio:1/1){#jump .copy{top:7.6%;left:5.7%}#jump #hint{font-size:2cqw;min-height:4cqw;width:47cqw}#jump #leap,#jump #tip{font-size:clamp(11px,1.9cqw,16px);padding:.6em .8em}#jump .process{margin-top:1.35cqw;padding-top:.6cqw}#jump .phase{font-size:1.72cqw}#voice figcaption{font-size:1.42cqw}}
+@media(prefers-reduced-motion:reduce){#spring.bloom .phenomenon{opacity:1}}
 </style>
 </head>
 <body>
-<main id="stage" data-n="1" aria-label="O vale sem nome, apresentação interativa">
+<main id="stage" data-n="1" aria-label="As condições para florescer, apresentação interativa">
 <div class="brand" aria-label="EduLegal">edu<b>Legal.</b></div>
-<section data-name="O vale sem nome" class="slide on" id="front">
- <img class="land" alt="Vale seco, com uma árvore sem folhas diante do sol e duas aves no céu." fetchpriority="high" src="vale.webp">
+
+<section data-name="O Vale da Morte" class="slide on" id="front">
+ <img class="land" alt="Pintura de uma paisagem árida e montanhosa do Vale da Morte." fetchpriority="high" src="death_dry.webp">
  <div class="tint"></div>
- <div class="copy"><h1>O vale<br><i class="hand">sem nome</i></h1><p class="byline"><strong>Nilton Machado</strong>, da Escola Legal</p></div>
+ <div class="copy"><h1>As condições<br><i class="hand">para florescer</i></h1><p class="subtitle">A abordagem educacional da Escola Legal</p><p class="byline"><strong>Nilton Machado</strong></p></div>
+ <p class="place">Vale da Morte, Califórnia</p>
 </section>
-<section data-name="A contagem" class="slide traveler" id="count">
- <img class="land" alt="Um viajante contempla o chão do vale e faz anotações." src="viajante.webp">
- <div class="tint"></div><div class="copy"><h2>Quantas<br>flores você<br><i class="hand">vê aqui?</i></h2></div>
+<section data-name="Um único cronograma" class="slide" id="rhythm">
+ <img class="land" alt="Em uma sala, três estudantes procuram caminhos diferentes para aprender enquanto o professor ensina." src="ritmo.webp"><div class="tint"></div>
+ <div class="copy"><h2>Um único cronograma.<br><em>Uma diversidade de alunos.</em></h2>
+ <div class="clockline" aria-label="Um mesmo tempo de aula e uma mesma atividade para todos"><span>Início da aula</span><span>Mesma atividade, mesmo ritmo</span><span>Fim da aula</span></div></div>
+ <div class="voices"><p>“Já entendi.<br>Posso ir além?”</p><p>“Quero entender<br>como funciona.”</p><p>“Preciso tentar<br>de outro jeito.”</p></div>
 </section>
-<section data-name="O caderno do viajante" class="slide traveler" id="verdict">
- <img class="land" alt="" src="viajante.webp"><div class="tint"></div>
- <div class="copy"><blockquote class="hand">“Este vale<br><span>é incapaz de</span><span>dar flores.”</span></blockquote></div>
-</section>
-<section data-name="No mundo da Lua?" class="slide" id="classroom">
- <div class="fill" id="outside">
-  <img class="land" alt="Um menino com o caderno fechado olha pela janela da sala de aula. No parapeito há um aviãozinho de papel amarelo." src="classe.webp">
-  <div class="tint"></div>
-  <div class="copy"><h2>No mundo<br><i class="hand">da Lua?</i></h2>
-   <button type="button" class="solid" id="turnPage" aria-controls="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 3.5 2 4.5V19q5-1.4 10 1 5-2.4 10-1V4.5C19 3.5 15 4 12 6v14"/></svg>Abrir o caderno</button>
-  </div>
- </div>
- <div class="fill" id="notebook" aria-hidden="true" inert>
-  <img class="land" src="caderno.webp" alt="No caderno aberto, há esboços de aviões, curvas de voo e um avião de papel amarelo com a ponta da asa dobrada.">
-  <div class="tint"></div>
-  <div class="copy"><h2>Se eu dobrar<br>só uma asa,<br><i class="hand">ele faz a curva?</i></h2></div>
+<section data-name="Quando ser diferente se torna difícil" class="slide" id="diff">
+ <img class="land" alt="Criança olha pela janela da sala com um caderno sobre a carteira." src="classe.webp"><div class="tint"></div>
+ <div class="copy"><p class="eyebrow">Altas habilidades ou superdotação</p><h2>Quando ser diferente<br>se torna <em>difícil</em></h2>
+ <div class="examples">
+  <p><small>Curiosidade intensa</small>“Eu tenho mais uma pergunta.”</p>
+  <p><small>Necessidade de desafio</small>“Queria ir mais a fundo.”</p>
+  <p><small>Vontade de pertencer</small>“Talvez seja melhor ficar quieto.”</p>
+ </div><p class="question">O que acontece quando essas experiências se repetem?</p>
  </div>
 </section>
-<section data-name="A voz de um estudante" class="slide reflex" id="voice">
- <img class="land" alt="O menino olha para o próprio reflexo no vidro da janela." src="reflexo.webp"><div class="tint"></div>
- <figure class="copy"><blockquote>“Eles não estão<br>tentando ver<br><em>como a gente<br>pensa.”</em></blockquote>
- <figcaption><strong>Estudante do ensino médio, Campinas</strong><br><cite>A escola ideal</cite>, Unicamp, 2005, p. 119</figcaption></figure>
+<section data-name="O olhar sobre si mesmo" class="slide reflex" id="voice">
+ <img class="land" alt="Pintura de uma criança olhando para o próprio reflexo na janela." src="reflexo.webp"><div class="tint"></div>
+ <figure class="copy"><p class="eyebrow">Uma pesquisa com 30 adolescentes</p>
+ <blockquote>“Eles não estão tentando ver <em>como a gente pensa.</em>”</blockquote>
+ <figcaption>Estudante do ensino médio · <cite>A escola ideal</cite><br>Dissertação de mestrado, Unicamp, 2005, p. 119</figcaption>
+ <p class="linkTitle">Uma relação que me chamou a atenção</p>
+ <div class="perception" aria-label="Como me sinto visto pode influenciar como me vejo e como me envolvo com a aprendizagem"><span class="step">Como me<br>sinto visto</span><span class="arrow">›</span><span class="step">Como me<br>vejo</span><span class="arrow">›</span><span class="step">Como me<br>envolvo</span></div>
+ <p class="note">Uma possível relação entre percepções, autoconceito e motivação.</p></figure>
 </section>
-<section data-name="Altas habilidades e a imagem de si" class="slide reflex" id="inner">
- <img class="land" alt="" src="reflexo.webp"><div class="tint"></div>
- <div class="copy"><p class="theme">Altas habilidades ou superdotação</p><p class="big">Tenho uma pergunta.</p><p class="hand">Será que eu<br>pergunto demais?</p></div>
+<section data-name="A escola ideal, segundo os alunos" class="slide" id="ideal">
+ <img class="land" alt="Pintura de um caderno e lápis iluminados pela janela de uma sala de aula." src="ideal.webp"><div class="tint"></div>
+ <div class="copy"><p class="eyebrow">O que os adolescentes desejavam</p><h2>A escola <em>ideal</em></h2>
+ <div class="wishes"><p>Professores que se importam.</p><p>Conhecimentos que façam sentido para a vida.</p><p>Mais experiências, criação e diálogo.</p></div>
+ <p class="source">Síntese de respostas da pesquisa · Unicamp, 2005</p>
+ <p class="question hand">Que condições podemos criar?</p></div>
 </section>
-<section data-name="Uma sala, projetos diferentes" class="slide" id="table">
- <img class="land" alt="Na mesma mesa, uma criança cria um jogo, outra ilustra um livro e uma terceira monta um circuito." src="projetos.webp"><div class="tint"></div><div class="fill reveal"></div>
- <div class="copy"><h2>Tudo isso <em>ao mesmo tempo</em></h2></div>
+<section data-name="As condições do desenvolvimento" class="slide" id="needs">
+ <div class="copy"><h2>As condições para <em>florescer</em></h2></div>
+ <div class="needGrid">
+ <article class="need"><img alt="Educador escuta com interesse uma criança." src="ouvir.webp"><div class="words"><h3>Emocionais</h3><p>Autoestima, autoconceito e autoconfiança.</p><small>Sentir-se acolhido e capaz de aprender.</small></div></article>
+ <article class="need"><img alt="Criança investiga um modelo de voo e suas possibilidades." src="caderno.webp"><div class="words"><h3>Intelectuais</h3><p>Desafio, profundidade e compreensão.</p><small>Investigar e aprender em seu ritmo.</small></div></article>
+ <article class="need"><img alt="Trabalhos autorais de game, livro e circuito." src="projetos.webp"><div class="words"><h3>Criativas</h3><p>Experimentar, criar e desenvolver ideias próprias.</p><small>Dar forma ao que se imagina.</small></div></article>
+ </div>
 </section>
-<section data-name="O desafio do robô" class="slide" id="jump">
- <img class="land" alt="Um pequeno robô de papelão está embaixo de uma estrela, sobre uma rocha." src="noite.webp">
- <div class="copy"><h2>Como alcançar<br><i class="hand">a estrela?</i></h2>
+<section data-name="Uma sala, projetos simultâneos" class="slide" id="table">
+ <img class="land" alt="Três crianças na mesma mesa: uma cria um jogo, outra ilustra um livro e a terceira monta um circuito." src="projetos.webp"><div class="tint"></div><div class="fill reveal"></div>
+ <div class="copy"><h2>Na mesma sala, <em>ao mesmo tempo.</em></h2><p class="sub">Cada criança encontra um caminho de aprendizagem.</p></div>
+ <div class="projectLabels"><span>Programação de games</span><span>Criação de livros</span><span>Eletrônica e lógica</span></div>
+</section>
+<section data-name="Aprender a aprender" class="slide" id="jump" data-phase="goal">
+ <img class="land" alt="Um pequeno robô de papelão está embaixo de uma estrela." src="noite.webp"><div class="tint"></div>
+ <div class="copy"><p class="eyebrow">Autorregulação da aprendizagem · Paul Pintrich</p>
+ <h2>Como alcançar<br><i class="hand">a estrela?</i></h2>
  <p id="hint" role="status">Aperte a barra de espaço ou toque em Pular.</p>
- <div class="playrow"><button class="solid" id="leap" aria-describedby="hint">Pular</button><button id="tip">Quero uma pista</button></div></div>
+ <div class="playrow"><button class="solid" id="leap" aria-describedby="hint">Pular</button><button id="tip">Quero uma pista</button></div>
+ <div class="process"><h3>O que estou aprendendo a fazer?</h3>
+ <ol><li class="phase" data-for="goal"><b>01</b> Escolher uma meta e uma estratégia.</li><li class="phase" data-for="test"><b>02</b> Testar e observar o que acontece.</li><li class="phase" data-for="adjust"><b>03</b> Rever a estratégia e tentar novamente.</li><li class="phase" data-for="help"><b>04</b> Perceber quando preciso de apoio.</li><li class="phase" data-for="reflect"><b>05</b> Avaliar o que aprendi.</li></ol>
+ <p class="think" id="think" hidden>Que estratégia funcionou? Como me senti ao tentar?</p></div></div>
  <div id="target" aria-hidden="true">✦</div><div id="toyShadow"></div><img alt="" src="robo.webp" id="toy"><canvas class="fill" id="fx" aria-hidden="true"></canvas>
 </section>
-<section data-name="Como aprendo a aprender" class="slide" id="learn">
- <img class="land" alt="" src="noite.webp"><div class="tint"></div>
- <div class="copy"><h2>Como eu <em>aprendo?</em></h2>
- <p>O que quero conseguir?<br>O que aconteceu quando tentei?<br>O que posso mudar na próxima vez?<br><em>De que ajuda eu preciso?</em></p>
- <p class="kicker">Autorregulação da aprendizagem</p></div>
- <img class="robot" alt="O mesmo robô de papelão." src="robo.webp"><span class="stargold" aria-hidden="true">✦</span>
+<section data-name="Um novo papel para o educador" class="slide" id="mentor">
+ <img class="land" alt="Educador escuta uma aluna explicando como construiu seu robô de papelão." src="ouvir.webp"><div class="tint"></div>
+ <div class="copy"><p class="eyebrow">Um novo papel para o educador</p><h2>Me mostra<br>como você<br><i class="hand">pensou?</i></h2>
+ <p class="qualities">Empatia<br>Congruência e autenticidade<br>Aceitação positiva incondicional</p><p class="name">Carl Rogers · <cite>Liberdade para aprender</cite></p></div>
 </section>
-<section data-name="O papel de quem educa" class="slide" id="mentor">
- <img class="land" alt="Sentado ao lado de uma aluna, o professor escuta enquanto ela explica como funciona o robô de papelão." src="ouvir.webp"><div class="tint"></div>
- <div class="copy"><h2>Me mostra<br>como você<br><i class="hand">pensou?</i></h2></div>
+<section data-name="Autonomia e convivência" class="slide" id="circle">
+ <img class="land" alt="Crianças discutem juntas suas regras e seu sistema de pontos." src="combinados.webp"><div class="tint"></div>
+ <div class="copy"><p class="eyebrow">Motivação e autonomia · Ryan e Deci</p><h2>Se os pontos<br>sumissem,<br><i class="hand">que regra<br>você manteria?</i></h2>
+ <div class="motives"><p><small>Motivação controlada</small>“Para ganhar pontos.”</p><p><small>Motivação autônoma</small>“Porque <em>faz sentido.</em>”</p></div></div>
 </section>
-<section data-name="As regras da turma" class="slide" id="circle">
- <img class="land" alt="Quatro colegas conversam à mesa, com o caderno e as fichas do sistema de pontos que a turma criou." src="combinados.webp"><div class="tint"></div>
- <div class="copy"><h2>Se os pontos<br>sumissem,<br><i class="hand">que regra<br>você manteria?</i></h2></div>
-</section>
-<section data-name="Quer testar comigo?" class="slide" id="expo">
- <img class="land" alt="O menino da janela lança o avião de papel no pátio. Dois colegas acompanham o voo e os três dão risada." src="voo.webp"><div class="tint"></div>
- <div class="copy"><h2>Quer testar <i class="hand">comigo?</i></h2></div>
+<section data-name="O que vejo florescer" class="slide" id="expo">
+ <img class="land" alt="Mostra de projetos ilustrativa, com crianças compartilhando livros, jogos, invenções e descobertas." src="conquistas.webp"><div class="tint"></div>
+ <div class="copy"><h2>O que vejo <i class="hand">florescer</i></h2><p class="subtitle">Transformações que observo na Escola Legal.</p></div>
+ <div class="observations"><p>Iniciativa e projetos</p><p>Confiança e expressão</p><p>Amizades e colaboração</p></div>
 </section>
 <section data-name="Um ponto fora da curva" class="slide" id="personal">
- <img class="land" alt="Um menino olha o céu. Uma estrela brilha fora da curva desenhada pelas outras." src="menino.webp">
- <div class="copy"><h2>Eu também<br>me sentia<br><i class="hand">um ponto fora<br>da curva.</i></h2></div>
+ <img class="land" alt="Pintura evocativa de uma criança com seu caderno contemplando o céu." src="infancia.webp"><div class="tint"></div>
+ <div class="copy"><h2>Eu também<br>me sentia<br><i class="hand">um ponto fora<br>da curva.</i></h2><p class="memory">Meu jeito de aprender.<br>Minhas perguntas.<br>Minha vontade de melhorar o mundo.</p></div>
 </section>
-<section data-name="O retorno ao vale" class="slide" id="dry">
- <img class="land" alt="A paisagem seca do início da história." src="vale.webp"><div class="tint"></div>
- <div class="copy"><h2>Vamos fazer<br><i class="hand">chover?</i></h2></div>
-</section>
-<section data-name="O vale depois da chuva" class="slide" id="spring">
- <img class="land" alt="" src="vale.webp"><img class="land" id="blossom" alt="O mesmo vale, agora coberto de flores amarelas e cor-de-rosa, com borboletas e folhas novas na árvore." src="flores.webp">
+<section data-name="A vida já estava aqui" class="slide" id="spring">
+ <img class="land" alt="" src="death_dry.webp"><img class="land" id="blossom" alt="Pintura do Vale da Morte coberto por uma floração excepcional." src="death_bloom.webp">
  <div class="fill" id="storm"></div><canvas id="rain" class="fill" aria-hidden="true"></canvas><div class="fill finalShade"></div>
- <div class="copy"><h2>A vida já<br><i class="hand">estava aqui.</i></h2><p class="byline">Escola Legal</p></div>
+ <div class="copy"><h2>A vida já<br><i class="hand">estava aqui.</i></h2><p class="wish">Que cada criança encontre as condições para desenvolver suas perguntas, ideias e possibilidades.</p><p class="byline">Escola Legal</p></div>
+ <p class="phenomenon">Vale da Morte · floração de 2005 (pintura)</p>
 </section>
 <nav id="tools" aria-label="Opções">
  <button id="index" aria-label="Cenas e atalhos" title="Cenas e atalhos (I)"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg></button>
@@ -254,25 +379,21 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <div id="fallback" role="status" hidden></div><div id="live" class="sr" aria-live="polite"></div><div hidden id="black"></div>
 <dialog id="menu" aria-labelledby="menuTitle">
  <button id="close" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
- <h2 id="menuTitle">O vale sem nome</h2><div id="list"></div>
- <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na cena 4, avance uma vez para abrir o caderno. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
+ <h2 id="menuTitle">As condições para florescer</h2><div id="list"></div>
+ <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
  <p class="keys">No celular, toque nos controles ou deslize para mudar de cena. No computador, mova o mouse para ver os controles.</p>
  <details><summary>A proposta da Escola Legal</summary>
- <p>Um viajante contou as flores de um vale em plena seca. Contou certo. Mas, ao escrever que aquele vale era incapaz de dar flores, o que ele deixou de considerar?</p>
- <p>Uma família ouve que seu filho parece desinteressado na aula. Em casa, vê a mesma criança passar horas tentando fazer um avião de papel virar à esquerda. Como entender essas duas cenas?</p>
- <p>Entre as famílias de crianças com altas habilidades ou superdotação que conhecemos, há quem já tenha visto uma pergunta ser entendida como uma interrupção. Há também quem tenha visto o filho desistir de perguntar, com receio de ficar de fora da turma. Quando isso se repete, a criança pode começar a duvidar de si.</p>
- <p>Uma prova mostra como alguém resolveu certas questões naquele dia. Para entender como a criança pensou, vale abrir o caderno e escutar o que ela tem a contar.</p>
- <p>Na Escola Legal, cada criança pode trabalhar em um projeto que faz sentido para ela. Numa mesma mesa, enquanto alguém programa o pulo de um personagem, um colega escreve um livro e outro experimenta um circuito. Nos materiais interativos da EduLegal, cada um encontra pistas para testar uma ideia, observar o resultado e decidir o que fazer em seguida.</p>
- <p>A equipe acompanha de perto como a criança está se sentindo. Às vezes, uma pista basta. Outras vezes, ela precisa que um adulto se sente ao lado, escute e faça uma parte junto com ela. Aprender a reconhecer a hora de pedir ajuda também é ganhar autonomia.</p>
- <p>Até as regras de convivência entram nessa conversa. Os alunos criaram um sistema de pontos e se reúnem para avaliar o que está funcionando, o que parece injusto e o que querem mudar.</p>
- <p>Na história, o menino encontra colegas dispostos a testar o avião com ele. É uma alegria que reconhecemos na Escola Legal, quando uma pergunta que parecia interessar a uma criança só vira um projeto entre amigos.</p>
- <p>Ao visitar os projetos, experimente perguntar a uma criança <strong>“Me mostra como você pensou?”</strong></p>
+ <p>Como criar condições para que crianças com altas habilidades ou superdotação desenvolvam suas possibilidades emocionais, intelectuais e criativas?</p>
+ <p>Ao acompanhar as crianças, observamos como o ritmo, o nível de desafio, o sentido das atividades, as relações e o autoconceito dialogam com a aprendizagem. Um desempenho em determinado momento traz informações sobre aquela experiência. Há muitas outras capacidades a conhecer.</p>
+ <p>Na Escola Legal, projetos de programação 2D e 3D, eletrônica, modelagem, criação de livros e investigações sobre natureza, astronomia e microbiologia podem acontecer simultaneamente. Os materiais de suporte ajudam cada criança a definir metas, experimentar, monitorar seus avanços e reconhecer quando precisa de ajuda. A equipe acompanha suas necessidades emocionais, técnicas e intelectuais.</p>
+ <p>As regras de convivência também fazem parte da aprendizagem. Os alunos elaboraram um sistema de pontos. Em nossas conversas em grupo, discutimos os prós, os contras e as mudanças possíveis, praticando o respeito, a autocrítica e a responsabilidade.</p>
+ <p>Na mostra, experimente perguntar a uma criança: <strong>“Me mostra como você pensou?”</strong></p>
  </details>
- <details><summary>Sobre a história e as referências</summary>
- <p>Nilton Machado, Escola Legal. A fábula do viajante se inspira na imagem usada por <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">Ken Robinson no TED</a>. O vale, o menino da janela e a aventura do avião de papel são fictícios. As ilustrações originais, criadas com auxílio de IA, fazem parte da história.</p>
- <p>Na natureza, o <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">Vale da Morte</a> tem sementes que aguardam condições propícias. Na <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1109048/1/kiill1.pdf" target="_blank" rel="noopener noreferrer">Caatinga</a>, o lírio-da-chuva conserva um bulbo debaixo da terra.</p>
- <p>A fala na cena 5 é de uma entrevista anônima da dissertação de Nilton Marcos Lício Machado, <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar</cite> (Unicamp, 2005, p. 119). O possível efeito de se sentir visto de forma negativa é discutido nas páginas 114 e 115. A cena 6 aproxima essa reflexão das experiências da Escola Legal. As falas do menino fazem parte da história.</p>
- <p>A proposta da Escola Legal se inspira em Carl Rogers, <cite>Freedom to Learn</cite> (1969), no <a href="https://doi.org/10.1007/s10648-004-0006-x" target="_blank" rel="noopener noreferrer">trabalho de Paul Pintrich sobre autorregulação</a> (2004) e nos estudos de <a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/06/2020_RyanDeci_IntrinsicandExtrinsic.pdf" target="_blank" rel="noopener noreferrer">Richard Ryan e Edward Deci sobre motivação</a> (2020). O jogo é um exemplo criado para este encontro.</p></details>
+ <details><summary>Referências e imagens</summary>
+ <p>O Vale da Morte é um local real. A floração de 2005, lembrada na palestra <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">How to escape education's death valley</a> de Ken Robinson (2013), ilustra a influência das condições de desenvolvimento. Veja também a explicação do <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> sobre o fenômeno natural. As pinturas são ilustrações produzidas com apoio de IA; não são fotografias de pessoas, eventos ou lugares específicos.</p>
+ <p>Machado, Nilton Marcos Lício (2005). <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar.</cite> UNICAMP. Foram entrevistados 30 alunos do ensino médio em 2003. A frase na cena 4 é de um participante anônimo (p. 119). As relações discutidas no trabalho são interpretativas e não demonstram causalidade. A pesquisa não foi específica sobre AH/SD.</p>
+ <p>Rogers, Carl (1969). <cite>Freedom to Learn.</cite> Pintrich, Paul R. (2004). <a href="https://doi.org/10.1007/s10648-004-0006-x" target="_blank" rel="noopener noreferrer">A conceptual framework for assessing motivation and self-regulated learning</a>. Ryan, Richard M. e Deci, Edward L. (2020). <a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/06/2020_RyanDeci_IntrinsicandExtrinsic.pdf" target="_blank" rel="noopener noreferrer">Intrinsic and extrinsic motivation from a self-determination theory perspective</a>. O desafio do robô é um exemplo interativo criado para a apresentação.</p>
+ </details>
 </dialog>
 <noscript>Ative o JavaScript no navegador para apresentar a história interativa.</noscript>
 <script>
@@ -342,15 +463,16 @@ window.addEventListener('resize',()=>quiet());
 function skip(){clearRain();$('spring').classList.add('skip');paint('rain')}
 const toy=$('toy'),target=$('target'),sh=$('toyShadow'),hint=$('hint'),leap=$('leap'),tip=$('tip');
 const initHint='Aperte a barra de espaço ou toque em Pular.';
+function phase(k){$('jump').dataset.phase=k;$('think').hidden=k!=='reflect';}
 let flying=false,held=false,solved=false,asks=0,fx,burst=0,releaseAt=0,startAt=0,tried=false;
 function restartGame(){
   cancelAnimationFrame(loop);fx=paint('fx');
   flying=held=solved=tried=false;asks=burst=0;toy.style.bottom='16.1%';sh.style.transform='';target.classList.remove('got');hint.textContent=initHint;
-  leap.classList.remove('held');tip.textContent='Quero uma pista';leap.textContent='Pular'
+  leap.classList.remove('held');tip.textContent='Quero uma pista';leap.textContent='Pular';phase('goal')
 }
 function revealHint(){
   if(solved){restartGame();return}
-  asks+=1;hint.textContent=asks===1?'E se você mudar o tempo que segura a tecla?':'Mantenha a barra de espaço ou o botão Pular pressionado até tocar a estrela.';
+  asks+=1;phase('help');hint.textContent=asks===1?'E se você mudar o tempo que segura a tecla?':'Mantenha a barra de espaço ou o botão Pular pressionado até tocar a estrela.';
   tip.textContent=asks===1?'Mais uma pista':'Ver o salto';
   if(asks>=3&&!flying)takeoff(true);
 }
@@ -359,7 +481,7 @@ function land(){
 }
 function takeoff(demo=false){
   if(flying||slides[n].id!=='jump')return;
-  if(solved)restartGame();flying=held=true;releaseAt=0;leap.classList.add('held');startAt=performance.now();
+  if(solved)restartGame();phase('test');flying=held=true;releaseAt=0;leap.classList.add('held');startAt=performance.now();
   tone(280,.30,0,.13,660);
   let particles=[];
   function fly(now){
@@ -370,10 +492,13 @@ function takeoff(demo=false){
     const hold=Math.min(.43,held?t:Math.max(0,(releaseAt-startAt)/1000),t);
     const speed=1.20,first=.94,gravity=3.75,after=t-hold;
     const lift=(speed*hold-first*hold*hold/2)+(speed-first*hold)*after-gravity*after*after/2;
+    // Account for the maximum already reached even when rendering skips a frame.
+    const peakAfter=Math.min(after,Math.max(0,(speed-first*hold)/gravity));
+    const maxLift=speed*hold-first*hold*hold/2+(speed-first*hold)*peakAfter-gravity*peakAfter*peakAfter/2;
     const y=Math.max(0,lift);
     toy.style.bottom=(16.1+100*y)+'%';sh.style.transform='scale('+(1-y*.98)+')';
-    if(!solved&&lift>=.405){
-      solved=true;target.classList.add('got');burst=now;
+    if(!solved&&maxLift>=.405){
+      solved=true;phase('reflect');target.classList.add('got');burst=now;
       tip.textContent='Recomeçar';hint.textContent='Chegou! O que fez o robô pular mais alto?';leap.textContent='Pular de novo';
       [523.25,659.25,783.99,1046.5].forEach((f,j)=>tone(f,.8,j*.085,.11));
       for(let i=0;i<48;i++){let a=Math.random()*Math.PI*2,v=90+Math.random()*290;particles.push({x:Math.cos(a)*v,y:Math.sin(a)*v-70,r:2+Math.random()*5})}
@@ -386,7 +511,7 @@ function takeoff(demo=false){
     }
     if((lift<=0&&t>.12)&&(b>=1||!burst)){
       land();flying=false;
-      if(!solved){hint.textContent=asks>=2?'Experimente segurar o botão até o robô chegar à estrela.':tried?'Que tal segurar o botão por mais tempo?':'Quase! O que podemos mudar no próximo pulo?';tried=true}
+      if(!solved){phase('adjust');hint.textContent=asks>=2?'Experimente segurar o botão até o robô chegar à estrela.':tried?'Que tal segurar o botão por mais tempo?':'Quase! O que podemos mudar no próximo pulo?';tried=true}
       return;
     }
     loop=requestAnimationFrame(fly)
@@ -410,25 +535,8 @@ const items=slides.map((slide,j)=>{
   const bn=document.createElement('button');bn.innerHTML='<span>'+pad(j+1)+'</span>'+slide.dataset.name;
   bn.onclick=()=>{menu.close();show(j);quiet()};$('list').appendChild(bn);return bn;
 });
-const bookIndex=slides.indexOf($('classroom'));
-let bookOpen=false;
-function setBook(on,notify=false){
-  bookOpen=on;
-  if(document.activeElement===$('turnPage')) $('turnPage').blur();
-  $('classroom').classList.toggle('opened',on);
-  $('outside').inert=on;$('notebook').inert=!on;
-  $('outside').setAttribute('aria-hidden',String(on));
-  $('notebook').setAttribute('aria-hidden',String(!on));
-  if(notify){
-    $('live').textContent=on?'Caderno aberto. Se eu dobrar só uma asa, ele faz a curva?':'Caderno fechado. No mundo da Lua?';
-    if(on){tone(523.25,.26,0,.058);tone(783.99,.48,.09,.042)}
-    quiet();
-  }
-}
-$('turnPage').onclick=()=>{if(n===bookIndex&&!bookOpen)setBook(true,true)};
-function show(j,backwards=false){
+function show(j){
   if(j>last){if(n===last)skip();return}
-  if(j===bookIndex)setBook(backwards);
   if(j<0||j===n)return;
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   $('fallback').hidden=true;clearRain();cancelAnimationFrame(loop);n=j;stage.dataset.n=String(n+1);
@@ -438,12 +546,11 @@ function show(j,backwards=false){
   if(slides[n].id==='jump')restartGame();
   if(n===last)shower();else $('spring').classList.remove('bloom','skip');
   if(n===0&&hasLoaded)tone(329.63,.7,0,.052);
-  $('live').textContent='Cena '+(n+1)+' de '+slides.length+'. '+(n===bookIndex&&bookOpen?'Caderno aberto. Se eu dobrar só uma asa, ele faz a curva?':slides[n].dataset.name);
+  $('live').textContent='Cena '+(n+1)+' de '+slides.length+'. '+slides[n].dataset.name;
   quiet();
 }
 function nav(d,key=false){
-  if(n===bookIndex && ((d>0&&!bookOpen)||(d<0&&bookOpen))) setBook(d>0,true);
-  else show(n+d,d<0);
+  show(n+d);
   if(key)hideBar();
 }
 function index(){if(menu.open)menu.close();else{quiet();menu.showModal();$('close').focus();menu.scrollTop=0}}
