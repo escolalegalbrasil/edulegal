@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#232428">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Uma fábula interativa de Nilton Machado sobre o jeito de aprender de cada criança e o trabalho da Escola Legal.">
+<meta name="description" content="Uma história interativa da Escola Legal sobre altas habilidades, a vontade de aprender e a alegria de encontrar quem queira descobrir junto.">
 <title>O vale sem nome | Escola Legal</title>
 <link rel="icon" href="data:,">
 <style>
@@ -39,17 +39,32 @@ em{color:var(--gold);font-style:normal}strong{font-weight:700}i.hand,.hand{font-
 #count .copy{top:28%;left:6%}#count h2{font-size:5.05cqw;line-height:1.05}#count .hand{font-size:1.32em}
 #verdict .copy{top:24%;width:48%}#verdict blockquote{font-size:5.9cqw;transform:rotate(-3deg);line-height:1.02;letter-spacing:-.032em;margin-left:-.24em;color:#ffdf8e}
 #verdict blockquote span{display:block;padding-left:.28em}
-#classroom .tint{background:linear-gradient(90deg,#16182070,#16181fab 23%,transparent 51%)}
-#classroom .copy{top:29%}#classroom h2{font-size:5.4cqw}
-#classroom .hand{font-size:1.28em;display:inline-block;transform:rotate(-3deg);margin:.02em 0 0 -.035em}
-.reflex .tint{background:linear-gradient(90deg,#191a2099,#191a20ad 33%,transparent 56%)}
+#classroom .tint{background:linear-gradient(90deg,#11182077,#10192230 31%,transparent 51%)}
+#classroom .copy{top:26.5%;left:6.45%}#classroom h2{font-size:5.49cqw;line-height:1.04}
+#classroom .hand{font-size:1.33em;display:inline-block;transform:rotate(-3deg);margin:.035em 0 0 -.04em}
+#turnPage{font-weight:700;font-size:clamp(12px,1.62cqw,38px);margin-top:3.75cqw;gap:.64em;padding:.78em 1.18em}
+#turnPage svg{width:1.25em;height:1.25em;stroke-width:1.68}
+#notebook{visibility:hidden;opacity:0;transition:opacity .56s,visibility 0s .56s;pointer-events:none;overflow:hidden}
+#notebook .land{object-position:50% 50%}
+#notebook .tint{background:linear-gradient(90deg,#101c2aa6 0%,#111f2e83 24%,#121b2666 35%,transparent 56%)}
+#notebook .copy{left:5.6%;top:28.5%}
+#notebook h2{font-size:4.13cqw;line-height:1.1}
+#notebook .hand{font-size:1.45em;line-height:.96;margin-top:.085em;letter-spacing:-.05em}
+#classroom.opened #notebook{visibility:visible;opacity:1;transition:opacity .55s,visibility 0s}
+#classroom.opened #notebook .copy{animation:entra .68s .18s ease-out both}
+#classroom.opened #outside{visibility:hidden;transition:visibility 0s .6s}
+#classroom:not(.opened) #outside .copy{animation:entra .58s ease-out both}
+.reflex .tint{background:linear-gradient(90deg,#10182294 0%,#17222c54 33%,transparent 52%)}
 #voice .copy{top:26.4%}#voice blockquote{font-size:4.24cqw;letter-spacing:-.044em;line-height:1.12;text-indent:-.42em}
 #voice figcaption{margin-top:2.3cqw;font-size:1.52cqw;line-height:1.48;letter-spacing:-.01em;color:#d5dae0}#voice figcaption strong{color:#fff8e8}
-#inner .tint{background:linear-gradient(90deg,#15161af7 0%,#16171bed 33%,#15171dc4 48%,#15171d2b 69%)}
-#inner .copy{top:29%}#inner .big{font-size:4.22cqw}#inner .hand{display:block;font-size:5.93cqw;line-height:1.03;margin-top:1.35cqw;transform:rotate(-2deg)}
-#inner.on .hand{animation:surge .95s 1.6s ease-out both}
+#inner .tint{background:linear-gradient(90deg,#101a27dc,#1119237f 34%,transparent 65%)}
+#inner .copy{top:20.2%}
+#inner .theme{font-size:1.69cqw;line-height:1.21;letter-spacing:.006em;color:#ffe1a2}
+#inner .big{font-size:3.96cqw;line-height:1.1;margin-top:2.7cqw}
+#inner .hand{display:inline-block;font-size:5.82cqw;line-height:.92;margin-top:1.32cqw;transform:rotate(-2deg);margin-left:-.032em}
+#inner.on .hand{animation:surge .85s 1.6s ease-out both}
 @keyframes surge{from{opacity:0}to{opacity:1}}
-#table .copy{top:6%;left:12%;width:76%;text-align:center}#table h2{font-size:4.33cqw}
+#table .copy{top:9.5%;left:12%;width:76%;text-align:center}#table h2{font-size:4.33cqw}
 #table .tint{background:linear-gradient(180deg,#1c1c22a1,transparent 25%)}
 #table.on .reveal{animation:simul 3.8s ease both}
 @keyframes simul{0%,16%{opacity:.8;clip-path:polygon(32% 24%,100% 25%,100% 100%,32% 100%)}36%,57%{opacity:.8;clip-path:polygon(68% 24%,100% 25%,100% 100%,68% 100%)}82%,100%{opacity:0;clip-path:polygon(100% 24%,100% 25%,100% 100%,99% 100%)}}
@@ -74,16 +89,17 @@ em{color:var(--gold);font-style:normal}strong{font-weight:700}i.hand,.hand{font-
 #learn p.kicker{margin-top:2.48cqw;color:#c7daec;font-size:1.55cqw;letter-spacing:0}
 #learn .robot{position:absolute;height:29%;bottom:15.9%;left:73.3%;translate:-50% 0}
 #learn .stargold{position:absolute;font-size:5cqw;color:#ffe093;top:21%;left:73.3%;translate:-50% 0;text-shadow:0 0 .4em #e8ca5e}
-#mentor .land{object-position:left center;width:96.7%;left:3.3%;object-fit:cover}
-#mentor .tint{background:linear-gradient(90deg,#1a1b21 13%,#18191de0 24%,#1c1e23a8 33%,transparent 47%)}
+#mentor .land{object-position:center}
+#mentor .tint{background:linear-gradient(90deg,#131f2c5c,#15213040 25%,transparent 43%)}
 #mentor .copy{top:28.7%;left:5%}#mentor h2{font-size:4.55cqw}#mentor .hand{font-size:1.31em;display:inline-block;transform:rotate(-2deg)}
-#circle .land{object-position:left center;width:97.9%;left:2.1%;object-fit:cover}
-#circle .tint{background:linear-gradient(90deg,#1c1c21 9%,#18191dde 22%,#1c1e23a0 32%,transparent 40%)}
+#circle .land{object-position:center}
+#circle .tint{background:linear-gradient(90deg,#101b2885 9%,#121d2c78 23%,#141d2775 30%,transparent 42%)}
 #circle .copy{top:23%;left:5%}#circle h2{font-size:3.62cqw;line-height:1.11}
 #circle .hand{display:inline-block;font-size:1.31em;transform:rotate(-2deg);line-height:.96;margin-top:.15em}
 #expo .tint{background:linear-gradient(180deg,#101419de,#10141ab3 16%,transparent 36%)}
-#expo .copy{left:0;top:9.5%;width:100%;max-width:100%;text-align:center}
+#expo .copy{left:0;top:8%;width:100%;max-width:100%;text-align:center}
 #expo h2{font-size:4.25cqw;line-height:1.13;text-shadow:0 .06em .26em #000,0 .07em .6em #000}
+#expo .hand{display:inline-block;font-size:1.42em;transform:rotate(-2deg);vertical-align:-.035em;margin-left:.04em}
 #personal .copy{top:24.7%}#personal h2{font-size:4.7cqw}#personal .hand{font-size:1.31em;display:inline-block;transform:rotate(-3deg);margin-left:-.025em}
 #dry .copy,#spring .copy{top:22.4%;left:6.1%}
 #dry .hand,#spring .hand{display:inline-block;font-size:1.27em;transform:rotate(-3deg);margin-left:-.025em}
@@ -131,6 +147,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 @media(max-aspect-ratio:1/1){
   #stage{overflow:visible}body{background:#181b20}#tools{bottom:calc(100% + 18px);top:auto}#controls{bottom:auto;top:calc(100% + 18px);right:5%}#begin{bottom:auto;top:calc(100% + 18px)}
   .brand{font-size:3cqw}#mobileHelp{display:block;position:fixed;bottom:5.5%;padding:0 14px;font-size:14px;color:#c3c7ce;text-align:center}#tools button,#controls button{width:3em;height:3em}
+  #turnPage{font-size:2.47cqw;padding:.85em 1.1em}#inner .theme{font-size:2.08cqw}
   #leap,#tip{font-size:clamp(12px,1.9cqw,18px);padding:.66em .99em}
   #jump .copy{top:13%}#jump #hint{font-size:2.37cqw;width:49cqw;min-height:6.3cqw}.playrow{margin-top:2cqw}#voice figcaption{font-size:1.85cqw}
   .idle #tools,.idle #controls,.idle #begin{opacity:1;pointer-events:auto}
@@ -154,21 +171,31 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
  <img class="land" alt="" src="viajante.webp"><div class="tint"></div>
  <div class="copy"><blockquote class="hand">“Este vale<br><span>é incapaz de</span><span>dar flores.”</span></blockquote></div>
 </section>
-<section data-name="O ritmo da turma" class="slide" id="classroom">
- <img class="land" alt="Na sala com fileiras de carteiras, um menino imagina um avião de papel voando até a Lua." src="aula.webp">
- <div class="tint"></div><div class="copy"><h2>Todo mundo<br>no mesmo<br><i class="hand">ritmo?</i></h2></div>
+<section data-name="No mundo da Lua?" class="slide" id="classroom">
+ <div class="fill" id="outside">
+  <img class="land" alt="Um menino com o caderno fechado olha pela janela da sala de aula. No parapeito há um aviãozinho de papel amarelo." src="classe.webp">
+  <div class="tint"></div>
+  <div class="copy"><h2>No mundo<br><i class="hand">da Lua?</i></h2>
+   <button type="button" class="solid" id="turnPage" aria-controls="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 3.5 2 4.5V19q5-1.4 10 1 5-2.4 10-1V4.5C19 3.5 15 4 12 6v14"/></svg>Abrir o caderno</button>
+  </div>
+ </div>
+ <div class="fill" id="notebook" aria-hidden="true" inert>
+  <img class="land" src="caderno.webp" alt="No caderno aberto, há esboços de aviões, curvas de voo e um avião de papel amarelo com a ponta da asa dobrada.">
+  <div class="tint"></div>
+  <div class="copy"><h2>Se eu dobrar<br>só uma asa,<br><i class="hand">ele faz a curva?</i></h2></div>
+ </div>
 </section>
 <section data-name="A voz de um estudante" class="slide reflex" id="voice">
- <img class="land" alt="O menino olha para o próprio reflexo no vidro da janela." src="espelho.webp"><div class="tint"></div>
+ <img class="land" alt="O menino olha para o próprio reflexo no vidro da janela." src="reflexo.webp"><div class="tint"></div>
  <figure class="copy"><blockquote>“Eles não estão<br>tentando ver<br><em>como a gente<br>pensa.”</em></blockquote>
  <figcaption><strong>Estudante do ensino médio, Campinas</strong><br><cite>A escola ideal</cite>, Unicamp, 2005, p. 119</figcaption></figure>
 </section>
-<section data-name="A imagem de si" class="slide reflex" id="inner">
- <img class="land" alt="" src="espelho.webp"><div class="tint"></div>
- <div class="copy"><p class="big">Eu não consegui.</p><p class="hand">Será que eu<br>não sou capaz?</p></div>
+<section data-name="Altas habilidades e a imagem de si" class="slide reflex" id="inner">
+ <img class="land" alt="" src="reflexo.webp"><div class="tint"></div>
+ <div class="copy"><p class="theme">Altas habilidades ou superdotação</p><p class="big">Tenho uma pergunta.</p><p class="hand">Será que eu<br>pergunto demais?</p></div>
 </section>
 <section data-name="Uma sala, projetos diferentes" class="slide" id="table">
- <img class="land" alt="Na mesma mesa, uma criança cria um jogo, outra ilustra um livro e uma terceira monta um circuito." src="mesa.webp"><div class="tint"></div><div class="fill reveal"></div>
+ <img class="land" alt="Na mesma mesa, uma criança cria um jogo, outra ilustra um livro e uma terceira monta um circuito." src="projetos.webp"><div class="tint"></div><div class="fill reveal"></div>
  <div class="copy"><h2>Tudo isso <em>ao mesmo tempo</em></h2></div>
 </section>
 <section data-name="O desafio do robô" class="slide" id="jump">
@@ -186,16 +213,16 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
  <img class="robot" alt="O mesmo robô de papelão." src="robo.webp"><span class="stargold" aria-hidden="true">✦</span>
 </section>
 <section data-name="O papel de quem educa" class="slide" id="mentor">
- <img class="land" alt="Uma menina mostra o robô de papelão ao professor. Ele se abaixa para ouvi-la." src="escuta.webp"><div class="tint"></div>
+ <img class="land" alt="Sentado ao lado de uma aluna, o professor escuta enquanto ela explica como funciona o robô de papelão." src="ouvir.webp"><div class="tint"></div>
  <div class="copy"><h2>Me mostra<br>como você<br><i class="hand">pensou?</i></h2></div>
 </section>
 <section data-name="As regras da turma" class="slide" id="circle">
- <img class="land" alt="Na roda de conversa, as crianças discutem as regras que criaram. O professor escuta." src="roda.webp"><div class="tint"></div>
+ <img class="land" alt="Quatro colegas conversam à mesa, com o caderno e as fichas do sistema de pontos que a turma criou." src="combinados.webp"><div class="tint"></div>
  <div class="copy"><h2>Se os pontos<br>sumissem,<br><i class="hand">que regra<br>você manteria?</i></h2></div>
 </section>
-<section data-name="O que a turma conquistou" class="slide" id="expo">
- <img class="land" alt="Crianças riem juntas ao testar um jogo. Outras criam arte e exploram o céu." src="ideias.webp"><div class="tint"></div>
- <div class="copy"><h2>O que uma nota <em>deixaria de fora?</em></h2></div>
+<section data-name="Quer testar comigo?" class="slide" id="expo">
+ <img class="land" alt="O menino da janela lança o avião de papel no pátio. Dois colegas acompanham o voo e os três dão risada." src="voo.webp"><div class="tint"></div>
+ <div class="copy"><h2>Quer testar <i class="hand">comigo?</i></h2></div>
 </section>
 <section data-name="Um ponto fora da curva" class="slide" id="personal">
  <img class="land" alt="Um menino olha o céu. Uma estrela brilha fora da curva desenhada pelas outras." src="menino.webp">
@@ -228,20 +255,23 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <dialog id="menu" aria-labelledby="menuTitle">
  <button id="close" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  <h2 id="menuTitle">O vale sem nome</h2><div id="list"></div>
- <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
+ <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na cena 4, avance uma vez para abrir o caderno. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
  <p class="keys">No celular, toque nos controles ou deslize para mudar de cena. No computador, mova o mouse para ver os controles.</p>
  <details><summary>A proposta da Escola Legal</summary>
  <p>Um viajante contou as flores de um vale em plena seca. Contou certo. Mas, ao escrever que aquele vale era incapaz de dar flores, o que ele deixou de considerar?</p>
- <p>Uma prova também registra o que alguém conseguiu fazer em certas condições. Quando a gente olha só para o resultado, pode perder de vista como a criança pensou. E ela própria pode começar a duvidar do que é capaz de aprender.</p>
+ <p>Uma família ouve que seu filho parece desinteressado na aula. Em casa, vê a mesma criança passar horas tentando fazer um avião de papel virar à esquerda. Como entender essas duas cenas?</p>
+ <p>Entre as famílias de crianças com altas habilidades ou superdotação que conhecemos, há quem já tenha visto uma pergunta ser entendida como uma interrupção. Há também quem tenha visto o filho desistir de perguntar, com receio de ficar de fora da turma. Quando isso se repete, a criança pode começar a duvidar de si.</p>
+ <p>Uma prova mostra como alguém resolveu certas questões naquele dia. Para entender como a criança pensou, vale abrir o caderno e escutar o que ela tem a contar.</p>
  <p>Na Escola Legal, cada criança pode trabalhar em um projeto que faz sentido para ela. Numa mesma mesa, enquanto alguém programa o pulo de um personagem, um colega escreve um livro e outro experimenta um circuito. Nos materiais interativos da EduLegal, cada um encontra pistas para testar uma ideia, observar o resultado e decidir o que fazer em seguida.</p>
  <p>A equipe acompanha de perto como a criança está se sentindo. Às vezes, uma pista basta. Outras vezes, ela precisa que um adulto se sente ao lado, escute e faça uma parte junto com ela. Aprender a reconhecer a hora de pedir ajuda também é ganhar autonomia.</p>
  <p>Até as regras de convivência entram nessa conversa. Os alunos criaram um sistema de pontos e se reúnem para avaliar o que está funcionando, o que parece injusto e o que querem mudar.</p>
+ <p>Na história, o menino encontra colegas dispostos a testar o avião com ele. É uma alegria que reconhecemos na Escola Legal, quando uma pergunta que parecia interessar a uma criança só vira um projeto entre amigos.</p>
  <p>Ao visitar os projetos, experimente perguntar a uma criança <strong>“Me mostra como você pensou?”</strong></p>
  </details>
  <details><summary>Sobre a história e as referências</summary>
- <p>Nilton Machado, Escola Legal. A fábula do viajante se inspira na imagem usada por <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">Ken Robinson no TED</a>. O vale é imaginário. As ilustrações originais, criadas com auxílio de IA, fazem parte da história.</p>
+ <p>Nilton Machado, Escola Legal. A fábula do viajante se inspira na imagem usada por <a href="https://www.ted.com/talks/sir_ken_robinson_how_to_escape_education_s_death_valley" target="_blank" rel="noopener noreferrer">Ken Robinson no TED</a>. O vale, o menino da janela e a aventura do avião de papel são fictícios. As ilustrações originais, criadas com auxílio de IA, fazem parte da história.</p>
  <p>Na natureza, o <a href="https://www.nps.gov/deva/learn/nature/wildflowers.htm" target="_blank" rel="noopener noreferrer">Vale da Morte</a> tem sementes que aguardam condições propícias. Na <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1109048/1/kiill1.pdf" target="_blank" rel="noopener noreferrer">Caatinga</a>, o lírio-da-chuva conserva um bulbo debaixo da terra.</p>
- <p>A fala na cena 5 é de uma entrevista anônima da dissertação de Nilton Marcos Lício Machado, <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar</cite> (Unicamp, 2005, p. 119). A cena seguinte ilustra uma preocupação discutida nas páginas 114 e 115.</p>
+ <p>A fala na cena 5 é de uma entrevista anônima da dissertação de Nilton Marcos Lício Machado, <cite>A escola ideal: como os adolescentes percebem e idealizam o meio escolar</cite> (Unicamp, 2005, p. 119). O possível efeito de se sentir visto de forma negativa é discutido nas páginas 114 e 115. A cena 6 aproxima essa reflexão das experiências da Escola Legal. As falas do menino fazem parte da história.</p>
  <p>A proposta da Escola Legal se inspira em Carl Rogers, <cite>Freedom to Learn</cite> (1969), no <a href="https://doi.org/10.1007/s10648-004-0006-x" target="_blank" rel="noopener noreferrer">trabalho de Paul Pintrich sobre autorregulação</a> (2004) e nos estudos de <a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/06/2020_RyanDeci_IntrinsicandExtrinsic.pdf" target="_blank" rel="noopener noreferrer">Richard Ryan e Edward Deci sobre motivação</a> (2020). O jogo é um exemplo criado para este encontro.</p></details>
 </dialog>
 <noscript>Ative o JavaScript no navegador para apresentar a história interativa.</noscript>
@@ -380,8 +410,25 @@ const items=slides.map((slide,j)=>{
   const bn=document.createElement('button');bn.innerHTML='<span>'+pad(j+1)+'</span>'+slide.dataset.name;
   bn.onclick=()=>{menu.close();show(j);quiet()};$('list').appendChild(bn);return bn;
 });
-function show(j){
+const bookIndex=slides.indexOf($('classroom'));
+let bookOpen=false;
+function setBook(on,notify=false){
+  bookOpen=on;
+  if(document.activeElement===$('turnPage')) $('turnPage').blur();
+  $('classroom').classList.toggle('opened',on);
+  $('outside').inert=on;$('notebook').inert=!on;
+  $('outside').setAttribute('aria-hidden',String(on));
+  $('notebook').setAttribute('aria-hidden',String(!on));
+  if(notify){
+    $('live').textContent=on?'Caderno aberto. Se eu dobrar só uma asa, ele faz a curva?':'Caderno fechado. No mundo da Lua?';
+    if(on){tone(523.25,.26,0,.058);tone(783.99,.48,.09,.042)}
+    quiet();
+  }
+}
+$('turnPage').onclick=()=>{if(n===bookIndex&&!bookOpen)setBook(true,true)};
+function show(j,backwards=false){
   if(j>last){if(n===last)skip();return}
+  if(j===bookIndex)setBook(backwards);
   if(j<0||j===n)return;
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   $('fallback').hidden=true;clearRain();cancelAnimationFrame(loop);n=j;stage.dataset.n=String(n+1);
@@ -391,10 +438,14 @@ function show(j){
   if(slides[n].id==='jump')restartGame();
   if(n===last)shower();else $('spring').classList.remove('bloom','skip');
   if(n===0&&hasLoaded)tone(329.63,.7,0,.052);
-  $('live').textContent='Cena '+(n+1)+' de '+slides.length+'. '+slides[n].dataset.name;
+  $('live').textContent='Cena '+(n+1)+' de '+slides.length+'. '+(n===bookIndex&&bookOpen?'Caderno aberto. Se eu dobrar só uma asa, ele faz a curva?':slides[n].dataset.name);
   quiet();
 }
-function nav(d,key=false){show(n+d);if(key)hideBar()}
+function nav(d,key=false){
+  if(n===bookIndex && ((d>0&&!bookOpen)||(d<0&&bookOpen))) setBook(d>0,true);
+  else show(n+d,d<0);
+  if(key)hideBar();
+}
 function index(){if(menu.open)menu.close();else{quiet();menu.showModal();$('close').focus();menu.scrollTop=0}}
 async function full(){
  try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();else throw Error('indisponível')}
