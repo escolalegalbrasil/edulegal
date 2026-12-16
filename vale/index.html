@@ -486,6 +486,28 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 #sky.valley-weather-open.valley-storm-active .valley-weather-shade{opacity:1}
 #sky.valley-weather-open:not(.valley-storm-active) .valley-weather-shade{opacity:.48;transition:opacity 2.5s ease}
 
+/* The painting only changes in response to the presenter's environmental controls. */
+#ground .copy{top:19.5%;left:6%;width:51%}
+#ground h2{font-size:5.9cqw;line-height:1.06;margin-bottom:2.4cqw}
+#ground .wonder{font-family:DM,system-ui,sans-serif;font-size:2.02cqw;line-height:1.25}
+#ground .valley-pebble{width:1.85cqw;height:1.85cqw;min-width:14px;min-height:14px;border-width:1.5px;background:#162637aa}
+#ground .valley-pebble::before{content:"";width:.55cqw;height:.55cqw;border-radius:50%;background:#ffe2a3}
+#ground .valley-found .valley-pebble::before{background:#263846}
+#ground .valley-spot{gap:.8cqw}
+#ground .valley-report{min-height:6.9cqw;bottom:14.4%}
+#sky .skyBefore{opacity:1}
+#sky .skyAfter{opacity:var(--cloudCover,0);transition:opacity 1.35s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+#sky .valley-weather-shade,#sky.valley-weather-open .valley-weather-shade,#sky.valley-weather-open.valley-storm-active .valley-weather-shade{opacity:var(--weatherShade,0);transition:opacity 1.4s ease}
+#sky .copy{left:6%;top:22%;width:53%}
+#sky h2{font-size:5.9cqw;line-height:1.08}
+#sky .valley-weather-action,#sky .valley-weather-action:not(:has(.vale-controls:not([hidden]))){right:6.8%;bottom:14%;width:28.5cqw;gap:.85cqw}
+#sky .vale-controls{padding:1.3cqw 1.35cqw;background:#192a39e8}
+#sky .vale-controls label{font:700 1.82cqw Aventura,Georgia,serif;color:#fff0cf;margin-bottom:.85cqw}
+#sky .vale-range span{font-size:1.3cqw}
+#sky .vale-range input{height:1.7cqw}
+#sky #valley-weather-button{align-self:flex-start;font-size:1.42cqw;padding:.58cqw 1.28cqw .58cqw .7cqw}
+#front .byline{margin-top:2cqw}
+
 </style>
 </head>
 <body>
@@ -495,36 +517,35 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <section data-name="O Vale da Morte" class="slide on" id="front">
  <img class="land" alt="Pintura inspirada no Vale da Morte, visto de um promontório rochoso sob raios de luz dourada." fetchpriority="high" src="enigma_dry.webp">
  <div class="tint"></div>
- <div class="copy"><h1>O enigma do<br><em class="title-line">vale perdido</em></h1><p class="subtitle">A abordagem educacional da Escola Legal</p><p class="byline"><strong>Nilton Machado</strong></p></div>
+ <div class="copy"><h1>O enigma do<br><em class="title-line">vale perdido</em></h1><p class="byline"><strong>Nilton Machado</strong></p></div>
  <p class="place">Vale da Morte, Califórnia</p>
 </section>
 
-<section data-name="O chão que parecia guardar silêncio" class="slide story" id="ground">
+<section data-name="O silêncio do vale" class="slide story" id="ground">
  <img class="land" src="seco_chao.webp" alt="Pintura em primeiro plano de chão árido e salgado, cortado por rachaduras, diante de montanhas distantes."><div class="tint"></div>
+
  <div class="copy">
-  <p class="eyebrow">Nossa expedição começa aqui</p>
-  <h2>Um vale que parecia<br><em>sem vida.</em></h2>
-  <p class="narration">Estamos em um dos lugares mais secos do planeta. Em alguns trechos, quase não se vê nenhuma planta.</p>
-  <p class="narration">Mas, poucos meses depois, a paisagem estaria tão diferente que pareceria outro vale.</p>
-  <p class="wonder">O que teria acontecido?</p>
+  <p class="eyebrow">Vale da Morte, Califórnia</p>
+  <h2>O silêncio<br><em>do vale.</em></h2>
+  <p class="narration">Em um dos lugares mais secos do planeta, a paisagem é marcada pela aridez.</p>
+  <p class="wonder">O que podemos concluir olhando apenas a superfície?</p>
  </div>
+
 </section>
-<section data-name="Até que o céu mudou" class="slide story" id="sky">
- <img class="land" src="ceu_mudou.webp" alt="Pintura da mesma paisagem do vale sob um céu com nuvens e cortinas de chuva ao longe. O solo ainda está árido."><div class="tint"></div>
- <div class="copy">
-  <p class="eyebrow">Inverno de 2004–2005</p>
-  <h2>Até que o<br><em>céu mudou...</em></h2>
-  <p class="narration">Chuvas incomuns atingiram o vale.</p>
-  <p class="wonder">O que vocês acham que aconteceu depois?</p>
-  <p class="hold">Guardem suas hipóteses. Voltaremos a este lugar.</p>
- </div>
+
+<section data-name="Inverno de 2004–2005" class="slide story" id="sky">
+ <img class="land skyBefore" src="enigma_dry.webp" alt="Pintura do vale antes da chuva, sob um céu seco.">
+ <img class="land skyAfter" src="ceu_mudou.webp" alt="Pintura da paisagem do vale sob um céu com nuvens de chuva.">
+ <div class="tint"></div>
+ <div class="copy"><p class="eyebrow">Vale da Morte</p><h2>Inverno de<br><em>2004–2005.</em></h2></div>
 </section>
+
 <section data-name="O que um ambiente nos permite enxergar" class="slide story" id="bridge">
  <img class="land" src="passagem.webp" alt="Pintura de uma passagem em uma escola, aberta para uma sala de aula iluminada, com estudantes ao longe."><div class="tint"></div>
  <div class="copy">
   <h2>O que um ambiente<br>nos permite <em>enxergar?</em></h2>
-  <p class="narration">O mistério do vale nos leva a uma pergunta: quanto do que vemos depende das condições do ambiente?</p>
-  <p class="wonder">E na escola? O que conseguimos conhecer de cada criança quando todos aprendem sob as mesmas condições?</p>
+  <p class="narration">Antes de voltarmos ao vale, pensemos em outro ambiente.</p>
+  <p class="wonder">O que conseguimos conhecer de uma criança quando a escola oferece as mesmas condições a todos?</p>
  </div>
 </section>
 <section data-name="Um único cronograma" class="slide" id="rhythm">
@@ -624,7 +645,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
  <img class="land" alt="" src="enigma_dry.webp"><img class="land" id="blossom" alt="Pintura da mesma paisagem do Vale da Morte coberta por uma floração excepcional." src="enigma_bloom.webp">
  <div class="fill" id="storm"></div><canvas id="rain" class="fill" aria-hidden="true"></canvas><div class="fill finalShade"></div>
  <div class="copy"><h2>A vida já<br><i class="hand">estava aqui.</i></h2><p class="wish">Que cada criança encontre as condições para desenvolver suas perguntas, ideias e possibilidades.</p><p class="byline">Escola Legal</p></div>
- <div id="revealFinal"><h2>O que o vale guardava?</h2><p>Vamos voltar ao lugar onde tudo começou.</p><button id="startBloom" class="solid">Revelar o enigma</button></div><p class="phenomenon">Vale da Morte · floração de 2005 (pintura)</p>
+ <div id="revealFinal"><h2>O que o vale guardava?</h2><p>Vamos voltar ao lugar onde tudo começou.</p><button id="startBloom" class="solid">Deixar o tempo passar</button></div><p class="phenomenon">Vale da Morte · floração de 2005 (pintura)</p>
 </section>
 <nav id="tools" aria-label="Opções">
  <button id="index" aria-label="Cenas e atalhos" title="Cenas e atalhos (I)"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg></button>
@@ -641,22 +662,22 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <!-- Interação introdutória. Estes dois templates são inseridos antes de </main>. -->
 <template id="tpl-valley-clues">
   <div class="valley-clues" aria-label="Observações da paisagem">
-    <p class="valley-clues-instruction" id="valley-clues-instruction">Explore as pistas no vale.</p>
-    <button type="button" class="valley-spot vspot-one" data-clue="0" aria-label="Pista 1: observar o solo" aria-controls="valley-report" aria-pressed="false">
-      <span class="valley-pebble" aria-hidden="true">1</span><span class="valley-spot-label">Solo</span>
+    <p class="valley-clues-instruction" id="valley-clues-instruction">Observe a paisagem.</p>
+    <button type="button" class="valley-spot vspot-one" data-clue="0" aria-label="Observar o solo" aria-controls="valley-report" aria-pressed="false">
+      <span class="valley-pebble" aria-hidden="true"></span><span class="valley-spot-label">Solo</span>
     </button>
-    <button type="button" class="valley-spot vspot-two" data-clue="1" aria-label="Pista 2: observar a superfície clara" aria-controls="valley-report" aria-pressed="false">
-      <span class="valley-pebble" aria-hidden="true">2</span><span class="valley-spot-label">Superfície</span>
+    <button type="button" class="valley-spot vspot-two" data-clue="1" aria-label="Observar a superfície clara" aria-controls="valley-report" aria-pressed="false">
+      <span class="valley-pebble" aria-hidden="true"></span><span class="valley-spot-label">Superfície</span>
     </button>
-    <button type="button" class="valley-spot vspot-three" data-clue="2" aria-label="Pista 3: observar o horizonte" aria-controls="valley-report" aria-pressed="false">
-      <span class="valley-pebble" aria-hidden="true">3</span><span class="valley-spot-label">Horizonte</span>
+    <button type="button" class="valley-spot vspot-three" data-clue="2" aria-label="Observar o horizonte" aria-controls="valley-report" aria-pressed="false">
+      <span class="valley-pebble" aria-hidden="true"></span><span class="valley-spot-label">Horizonte</span>
     </button>
     <div id="valley-report" class="valley-report" aria-live="polite" aria-atomic="true">
       <div class="valley-report-heading">
         <span class="valley-report-kind">Caderno de campo</span>
-        <span id="valley-clue-count">0 de 3 pistas</span>
+        <span id="valley-clue-count" hidden></span>
       </div>
-      <p id="valley-report-text">O que sabemos sobre o vale olhando apenas esta paisagem?</p>
+      <p id="valley-report-text">O que a paisagem nos permite observar?</p>
     </div>
   </div>
 </template>
@@ -664,7 +685,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
   <div class="valley-weather-shade" aria-hidden="true"></div>
   <div class="valley-rain" aria-hidden="true"></div>
   <div class="valley-weather-action">
-    <button type="button" id="valley-weather-button" aria-label="Observar a chuva" aria-pressed="false"><span class="valley-pebble" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3 4 10M15 5 11 12M21 9 17 16M9 16 5 23"/></svg></span><span>Observar a chuva</span></button>
+    <button type="button" id="valley-weather-button" aria-label="Trazer a chuva" aria-pressed="false"><span class="valley-pebble" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3 4 10M15 5 11 12M21 9 17 16M9 16 5 23"/></svg></span><span>Trazer a chuva</span></button>
   </div>
 </template>
 
@@ -674,7 +695,7 @@ details{margin:1.2em 0 0}summary{cursor:pointer;color:var(--gold);font-weight:70
 <dialog id="menu" aria-labelledby="menuTitle">
  <button id="close" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  <h2 id="menuTitle">O enigma do vale perdido</h2><div id="list"></div>
- <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na investigação, selecione as pistas com <kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd>; na cena da tempestade, a chuva começa automaticamente; use <kbd>R</kbd> para repeti-la. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
+ <p class="keys"><kbd>Setas</kbd> para voltar ou avançar. Use <kbd>F</kbd> ou <kbd>F11</kbd> para tela cheia, <kbd>S</kbd> para o som e <kbd>I</kbd> para este índice. <kbd>Home</kbd> volta ao início. Na investigação, selecione as pistas com <kbd>1</kbd>, <kbd>2</kbd> ou <kbd>3</kbd>; na cena da tempestade, ajuste a chuva pelo controle ou pressione <kbd>R</kbd> para alterná-la. No jogo, compare um toque rápido na <kbd>barra de espaço</kbd> com um toque demorado. Na última cena, use <kbd>R</kbd> para repetir a chuva.</p>
  <p class="keys">No celular, toque nos controles ou deslize para mudar de cena. No computador, mova o mouse para ver os controles.</p>
  <details><summary>A proposta da Escola Legal</summary>
  <p>Como criar condições para que crianças com altas habilidades ou superdotação desenvolvam suas possibilidades emocionais, intelectuais e criativas?</p>
@@ -740,13 +761,16 @@ function shower(){
   s.classList.remove('skip','bloom');void s.offsetWidth;s.classList.add('bloom');
   sceneStart=performance.now();
   if(reduced){s.classList.add('skip');return}
+  const rainLevel=Math.max(1,Math.min(5,Number(stage.dataset.valeRain)||Number(stage.dataset.valeRainMax)||4));
+  const rainFactor=.35+rainLevel*.16;
+  const finalWind=Number.isFinite(Number(stage.dataset.valeWind))?Math.max(-.57,Math.min(.57,Number(stage.dataset.valeWind))):.24;
   const rainLayers=[
     {count:495,length:19,variance:27,speed:460,variation:250,width:1.25,opacity:.33,depth:.62},
     {count:388,length:31,variance:40,speed:690,variation:360,width:1.9,opacity:.49,depth:.88},
     {count:172,length:54,variance:53,speed:1050,variation:540,width:3.15,opacity:.68,depth:1.13}
   ].map(layer=>({
     ...layer,
-    drops:Array.from({length:layer.count},()=>({
+    drops:Array.from({length:Math.round(layer.count*rainFactor)},()=>({
       x:Math.random()*2070,y:Math.random()*1220,
       length:layer.length+Math.random()*layer.variance,
       speed:layer.speed+Math.random()*layer.variation
@@ -767,7 +791,7 @@ function shower(){
     mist.addColorStop(1,'rgba(182,202,208,0)');
     c.globalAlpha=amount;c.fillStyle=mist;c.fillRect(0,0,1600,900);
     c.lineCap='round';
-    const wind=.24+.07*Math.sin(t*1.45);
+    const wind=finalWind+.07*Math.sin(t*1.45);
     for(const layer of rainLayers){
       const slant=wind*layer.depth;
       c.lineWidth=layer.width;
@@ -776,7 +800,8 @@ function shower(){
       c.beginPath();
       for(const r of layer.drops){
         const y=(r.y+t*r.speed)%1220-155;
-        const x=((r.x+layer.depth*r.speed*(.24*t+.07*(1-Math.cos(t*1.45))/1.45))%2070)-255;
+        const dx=layer.depth*r.speed*(finalWind*t+.07*(1-Math.cos(t*1.45))/1.45);
+        const x=(((r.x+dx)%2070+2070)%2070)-255;
         c.moveTo(x,y);c.lineTo(x+r.length*slant,y+r.length);
       }
       c.stroke();
@@ -960,9 +985,9 @@ show(0);hasLoaded=true;
   const rain = sky.querySelector('.valley-rain');
   if (!spots.length || !report || !note || !count || !weatherButton || !rain) return;
   const clues = [
-    'Observamos fendas e áreas de terra seca na superfície.',
-    'Há manchas claras no chão. Sua composição precisaria ser investigada.',
-    'Neste recorte da paisagem, quase não vemos vegetação. É uma observação de um lugar em um momento.'
+    'O solo fendilhado revela a escassez de água.',
+    'Depósitos claros aparecem na superfície. A composição é uma questão de investigação.',
+    'Quase não há vegetação visível neste recorte da paisagem.'
   ];
   const discovered = new Set();
   function reveal(i) {
@@ -983,92 +1008,27 @@ show(0);hasLoaded=true;
   }
   spots.forEach((button, i) => button.addEventListener('click', () => reveal(i)));
 
-  // Gotas com variações locais de transparência, velocidade e comprimento.
-  const random = (() => { let seed = 713; return () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296); })();
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < 120; i += 1) {
-    const el = document.createElement('span');
-    el.className = 'valley-drop';
-    el.style.setProperty('--x', (3 + random() * 118).toFixed(2) + '%');
-    el.style.setProperty('--h', (2.1 + random() * 6.4).toFixed(2) + 'cqw');
-    el.style.setProperty('--a', (.12 + random() * .47).toFixed(2));
-    el.style.setProperty('--t', (.75 + random() * .7).toFixed(2) + 's');
-    el.style.setProperty('--delay', (-random() * 2.3).toFixed(2) + 's');
-    frag.append(el);
-  }
-  rain.append(frag);
-  sky.classList.add('valley-interactive');
-  let stormTimeout = 0, autoRain = 0;
-  function showWeather() {
-    if (!sky.classList.contains('on')) return;
-    clearTimeout(autoRain);
-    sky.classList.add('valley-weather-open');
-    sky.classList.add('valley-storm-active');
-    weatherButton.setAttribute('aria-pressed', 'true');
-    weatherButton.setAttribute('aria-label', 'Rever a chuva');
-    weatherButton.lastElementChild.textContent = 'Rever a chuva';
-    clearTimeout(stormTimeout);
-    stormTimeout = setTimeout(() => sky.classList.remove('valley-storm-active'), 12000);
-  }
-  weatherButton.addEventListener('click', showWeather);
-  // Keep the audience's observations when navigating back, reset only on return to the cover.
+
+  // Reset the field notes only when the presenter returns to the beginning.
   const cover = document.getElementById('front');
   function reset() {
     discovered.clear();
     spots.forEach(el => {
       el.classList.remove('valley-found');
-      el.setAttribute('aria-pressed', 'false');
+      el.setAttribute('aria-pressed','false');
     });
     report.classList.remove('valley-noted');
-    note.textContent = 'O que sabemos sobre o vale olhando apenas esta paisagem?';
-    count.textContent = '0 de 3 pistas';
-    sky.classList.remove('valley-weather-open', 'valley-storm-active');
-    weatherButton.setAttribute('aria-pressed', 'false');
-    weatherButton.setAttribute('aria-label', 'Observar a chuva');
-    weatherButton.lastElementChild.textContent = 'Observar a chuva';
-    clearTimeout(stormTimeout);
-    clearTimeout(autoRain);
+    note.textContent='O que a paisagem nos permite observar?';
+    count.textContent='';
   }
-
-  let wasSkyOn = false;
-  const observer = new MutationObserver(records => {
-    if (records.some(record => record.target === cover) && cover.classList.contains('on')) reset();
-    const skyOn = sky.classList.contains('on');
-    if (skyOn && !wasSkyOn) {
-      sky.classList.remove('valley-weather-open','valley-storm-active');
-      weatherButton.setAttribute('aria-pressed','false');
-      weatherButton.setAttribute('aria-label','Observar a chuva');
-      weatherButton.lastElementChild.textContent='Observar a chuva';
-      clearTimeout(autoRain);
-      autoRain = setTimeout(showWeather, 1050);
+  if(cover)new MutationObserver(()=>{if(cover.classList.contains('on'))reset()}).observe(cover,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.repeat||document.querySelector('dialog[open]'))return;
+    const black=document.getElementById('black');if(black&&!black.hidden)return;
+    if(ground.classList.contains('on')&&/^[123]$/.test(event.key)){
+      event.preventDefault();event.stopImmediatePropagation();reveal(Number(event.key)-1);
     }
-    if (!skyOn) {
-      clearTimeout(autoRain);
-      if (sky.classList.contains('valley-storm-active')) {
-        sky.classList.remove('valley-storm-active');
-        clearTimeout(stormTimeout);
-      }
-    }
-    wasSkyOn=skyOn;
-  });
-  if (cover) observer.observe(cover, {attributes:true, attributeFilter:['class']});
-  observer.observe(sky, {attributes:true, attributeFilter:['class']});
-  // The presenter's existing navigation remains available at any time.
-  document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-    if (document.querySelector('dialog[open]')) return;
-    const black = document.getElementById('black');
-    if (black && !black.hidden) return;
-    if (ground.classList.contains('on') && /^[123]$/.test(event.key)) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      reveal(Number(event.key) - 1);
-    } else if (sky.classList.contains('on') && event.key.toLowerCase() === 'r') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      showWeather();
-    }
-  }, true);
+  },true);
   // Tapping a note must not inadvertently navigate to the next scene.
   report.addEventListener('pointerdown', event => event.stopPropagation());
   report.addEventListener('pointerup', event => event.stopPropagation());
@@ -1232,7 +1192,7 @@ show(0);hasLoaded=true;
 
 (() => {
  "use strict";
- const ground=document.getElementById("ground"),sky=document.getElementById("sky"),front=document.getElementById("front");
+ const ground=document.getElementById("ground"),sky=document.getElementById("sky"),front=document.getElementById("front"),stage=document.getElementById("stage");
  const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  // A loupe looks at the actual pixels from the painting instead of using invented close-up images.
  const lens=document.createElement("canvas");lens.width=1600;lens.height=900;lens.className="vale-lupa";lens.setAttribute("aria-hidden","true");ground.append(lens);
@@ -1254,52 +1214,69 @@ show(0);hasLoaded=true;
  const weather=document.createElement("canvas");
  weather.width=1600;weather.height=900;weather.className="vale-weather-live";weather.setAttribute("aria-hidden","true");sky.prepend(weather);
  const c=weather.getContext("2d"),action=sky.querySelector(".valley-weather-action"),weatherBtn=sky.querySelector("#valley-weather-button");
- const knobs=document.createElement("div");knobs.className="vale-controls";knobs.hidden=true;
- knobs.innerHTML='<label for="valeIntensity">Intensidade da chuva</label><div class="vale-range"><span>Fraca</span><input type="range" id="valeIntensity" min="1" max="5" step="1" value="4" aria-label="Intensidade ilustrativa da chuva"><span>Forte</span></div><small>Movimente o cursor para mudar o vento.</small>';
- action.append(knobs);
 
- const slider=knobs.querySelector("input");let wind=-.25,energy=4,anim=0,last=0,active=false,amount=0;
- slider.value="4";
+ const knobs=document.createElement("div");knobs.className="vale-controls";
+ knobs.innerHTML='<label for="valeIntensity">Chuva</label><div class="vale-range"><span>Nenhuma</span><input type="range" id="valeIntensity" min="0" max="5" step="1" value="0" aria-label="Intensidade ilustrativa da chuva"><span>Intensa</span></div><small id="valeWindHint" hidden>Movimente o cursor sobre o vale para mudar o vento.</small>';
+ action.prepend(knobs);
+ const slider=knobs.querySelector("input"),windHint=knobs.querySelector("small");
+ let wind=-.25,energy=0,anim=0,last=0,amount=0;
  const drops=Array.from({length:960},()=>({x:Math.random()*1940-170,y:Math.random()*1060-80,z:Math.random()*.82+.18,len:27+Math.random()*61,speed:870+Math.random()*1600}));
  const splashes=Array.from({length:45},()=>({x:Math.random()*1530+35,y:620+Math.random()*255,offset:Math.random()*1.5,r:3+Math.random()*5}));
  function draw(now){
   const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now;c.clearRect(0,0,1600,900);
-  if(!sky.classList.contains("on")||!sky.classList.contains("valley-weather-open")){anim=0;return}
-  const storm=sky.classList.contains("valley-storm-active");
-  const target=reduced?energy/5:(active||storm?energy/5:.13);
-  amount=reduced?target:amount+(target-amount)*Math.min(1,dt*1.65);
+  if(!sky.classList.contains("on")){anim=0;return}
+  const target=energy/5;
+  amount=reduced?target:amount+(target-amount)*Math.min(1,dt*2.1);
+  if(amount<.005&&target===0){amount=0;anim=0;return}
   const haze=c.createLinearGradient(0,240,0,900);
   haze.addColorStop(0,"rgba(131,166,188,0)");haze.addColorStop(.66,"rgba(165,187,196,"+(amount*.09)+")");haze.addColorStop(1,"rgba(193,210,220,"+(amount*.16)+")");
   c.fillStyle=haze;c.fillRect(0,0,1600,900);
-  const n=Math.round(amount*drops.length);
   c.lineCap="round";
-  for(let j=0;j<n;j++){
+  for(let j=0,n=Math.round(amount*drops.length);j<n;j++){
    const p=drops[j];p.y+=p.speed*dt;p.x+=p.speed*wind*dt;
    if(p.y>970){p.y=-90-Math.random()*90;p.x=Math.random()*1900-150}
    if(p.x>1780)p.x=-165;else if(p.x<-180)p.x=1750;
    c.strokeStyle="rgba(220,239,250,"+(.21+p.z*.53)+")";
    c.lineWidth=.9+p.z*2.1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x+p.len*wind,p.y+p.len);c.stroke();
   }
-  // Brief ripples on the foreground are stylized rain impacts, not measured weather data.
   for(const p of splashes){const t=((now/1000+p.offset)%1.5)/1.5;if(t>.46||amount<.18)continue;const q=t/.46;c.strokeStyle="rgba(218,237,247,"+(amount*(1-q)*.44)+")";c.lineWidth=1.25;c.beginPath();c.ellipse(p.x,p.y,p.r*(.45+q),p.r*(.18+q*.23),0,0,Math.PI*2);c.stroke()}
   if(!reduced)anim=requestAnimationFrame(draw);else anim=0;
  }
- function start(){active=true;if(!anim){last=performance.now();draw(last)}}
- function end(){active=false;amount=0;cancelAnimationFrame(anim);anim=0;c.clearRect(0,0,1600,900)}
- weatherBtn.addEventListener("click",()=>{knobs.hidden=false;active=false;if(!anim){last=performance.now();draw(last)}});
- slider.addEventListener("input",()=>{energy=Number(slider.value);sky.classList.add("valley-storm-active");start()});
+ function end(){amount=0;cancelAnimationFrame(anim);anim=0;c.clearRect(0,0,1600,900)}
+ function setRain(level,remember=true){
+  energy=Math.max(0,Math.min(5,Number(level)||0));slider.value=String(energy);
+  sky.style.setProperty("--cloudCover",String(energy/5));
+  sky.style.setProperty("--weatherShade",String(energy/5*.98));
+  sky.classList.toggle("valley-weather-open",energy>0);
+  sky.classList.toggle("valley-storm-active",energy>0);
+  weatherBtn.setAttribute("aria-pressed",String(energy>0));
+  weatherBtn.setAttribute("aria-label",energy>0?"Cessar a chuva":"Trazer a chuva");
+  weatherBtn.lastElementChild.textContent=energy>0?"Cessar a chuva":"Trazer a chuva";
+  windHint.hidden=energy===0;
+  if(remember){stage.dataset.valeRain=String(energy);stage.dataset.valeRainMax=String(Math.max(Number(stage.dataset.valeRainMax)||0,energy));stage.dataset.valeWind=String(wind)}
+  if(!anim&&sky.classList.contains("on")){last=performance.now();draw(last)}
+ }
+ weatherBtn.addEventListener("click",()=>setRain(energy?0:4));
+ slider.addEventListener("input",()=>setRain(slider.value));
  for(const event of ["pointerdown","pointerup"])slider.addEventListener(event,e=>e.stopPropagation());
  slider.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","PageUp","PageDown"].includes(e.key))e.stopPropagation();else if(e.key==="Escape")slider.blur()});
  sky.addEventListener("pointermove",e=>{
-  if(!sky.classList.contains("valley-weather-open")||e.target.closest("button,input,.vale-controls"))return;
-  const b=sky.getBoundingClientRect();wind=(e.clientX-b.left)/b.width*1.15-.575;
+  if(!energy||e.target.closest("button,input,.vale-controls"))return;
+  const b=sky.getBoundingClientRect();wind=(e.clientX-b.left)/b.width*1.15-.575;stage.dataset.valeWind=String(wind);
  });
- const obs=new MutationObserver(()=>{
-  if(!sky.classList.contains("on")){end()}
-  else if(!sky.classList.contains("valley-weather-open"))knobs.hidden=true;
-  else {knobs.hidden=false;if(sky.classList.contains("valley-storm-active")&&!anim&&!active){last=performance.now();draw(last)}}
- });
- obs.observe(sky,{attributes:true,attributeFilter:["class"]});
+ document.addEventListener("keydown",e=>{
+  if(e.key.toLowerCase()==="r"&&sky.classList.contains("on")&&!document.querySelector("dialog[open]")&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+   e.preventDefault();e.stopImmediatePropagation();setRain(energy?0:4);
+  }
+ },true);
+ let wasOn=false;
+ new MutationObserver(()=>{
+  const on=sky.classList.contains("on");
+  if(on&&!wasOn)setRain(0,false);
+  if(!on&&wasOn)end();
+  wasOn=on;
+ }).observe(sky,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(()=>{if(front.classList.contains("on")){delete stage.dataset.valeRain;delete stage.dataset.valeRainMax;delete stage.dataset.valeWind;wind=-.25}}).observe(front,{attributes:true,attributeFilter:["class"]});
  // Slightly shifting vantage point, restrained so it doesn't affect the text or crop important details.
  if(!reduced){for(const el of [front,ground,sky]){
    el.addEventListener("pointermove",e=>{
