@@ -14,6 +14,13 @@
 @media(max-width:850px){:root{--side:5vw}.scene{min-height:100svh}.tools{top:.5rem;right:.5rem}.tools button{padding:.4rem .55rem}.opening{padding-top:5rem}.paper-head,.route-head{display:block}.paper-head p,.route-head p{margin-top:1rem}.measurement{padding-top:4rem;padding-bottom:3rem}.diptych,.relation{grid-template-columns:1fr}.picture,.relation figure{height:42svh;min-height:0}.editorial,.relation-text{padding:2rem var(--side) 3rem}.quote-layout{grid-template-columns:1fr;gap:2rem}.quote-scene{padding-top:4rem;padding-bottom:3rem}.mirror{padding:1rem 0 0;border-left:0;border-top:1px solid #957b5350}.mirror-stage{height:8rem}.experiment{grid-template-columns:1fr}.route-controls{border:none;border-top:1px solid #78644c60;min-height:0}.route-prompt{min-height:0}.route-scene{padding-top:4rem}.manifesto,.rules,.text-scene,.bridge{padding-top:5rem;padding-bottom:4rem}.rule-example #reasons{grid-template-columns:1fr}.rain-scene,.finale,.memory{padding-top:5rem;padding-bottom:5rem}.learner{grid-template-columns:1fr minmax(140px,48%);gap:.6rem}.school-excerpt{display:none}.bottom-note{font-size:.95rem}.finale .bloom{transition:clip-path 3s,opacity 1s}}
 @media(max-height:700px) and (min-width:851px){.scene{min-height:100vh}.opening h1{font-size:clamp(3.5rem,9vw,8rem)}h2{font-size:clamp(2.6rem,4.5vw,4.6rem)}.editorial,.relation-text{padding-top:3.5rem;padding-bottom:2rem}.need-list{gap:.65rem}.context{margin:.85rem 0 1rem}.last{margin-top:1rem}.paper-head{margin-bottom:1.2rem}.measurement{padding-top:3.4rem;padding-bottom:1.6rem}.route-scene{gap:1rem;padding-top:3.6rem;padding-bottom:1.6rem}.rule-example{margin:1rem 0;padding:1rem 0}.rain-control{margin-top:1.2rem}.rain-narrative h2{margin:.7rem 0}.rules,.text-scene,.quote-scene{padding-top:3.5rem;padding-bottom:2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}} 
+
+/* A descoberta do vale acontece antes da educação. */
+.rain-scene .opening-bloom{opacity:0;z-index:-3;clip-path:circle(0% at 54% 65%);transition:clip-path 4.8s cubic-bezier(.2,.58,.31,1),opacity 1.1s}.rain-scene.opening-blooming .opening-bloom{opacity:1;clip-path:circle(150% at 54% 65%)}.rain-scene .storm{z-index:-2}.rain-scene .rain-vignette{z-index:0;transition:opacity 1.8s}.rain-scene.opening-blooming .rain-vignette{opacity:.65}.rain-scene .rain-narrative{max-width:47rem}.rain-scene .rain-narrative h2{font-size:clamp(2.6rem,5.2vw,5.4rem)}.rain-scene .story-lead{max-width:44ch;font-size:clamp(1.12rem,1.7vw,1.6rem);line-height:1.42}.rain-scene .rain-narrative>p:not(.story-lead){max-width:42ch;font-size:clamp(1.05rem,1.5vw,1.5rem)}.rain-control #openingTime{display:block;margin-top:.8rem}.rain-narrative{transition:opacity .75s}.opening-after:not([hidden]){animation:appear 1.5s both}.opening-after .bare{margin-top:1.5rem}.closing-valley .final-after{max-width:51rem;position:relative;z-index:3}
+/* Os resultados são revelados por quem está apresentando, mantendo unidade com o caderno de campo. */
+.motivation-scene{padding:clamp(3.2rem,6.5vh,6rem) var(--side);display:flex;flex-direction:column;justify-content:center;gap:clamp(1.1rem,2.5vh,2.1rem);min-height:100svh}.motivation-intro{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:end}.motivation-intro h2{font-size:clamp(3rem,6.7vw,7.3rem)}.motivation-intro p{font:400 clamp(1.2rem,2vw,2rem)/1.35 Georgia,serif;max-width:36ch}.motivation-evidence{position:relative;border-block:1px solid #94754891;padding:clamp(1.4rem,4vh,3.1rem) 0;min-height:clamp(14rem,32vh,21rem);display:grid;align-items:center}.evidence-folio{display:grid;align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.2rem,4vw,4rem)}.evidence-folio:not([hidden]){animation:appear .65s both}.evidence-value{font:700 clamp(3.6rem,10.4vw,10rem)/.96 Lora,Georgia,serif;letter-spacing:-.075em;color:#84482d;white-space:nowrap}.evidence-value span{display:block;font:700 clamp(1rem,1.55vw,1.5rem)/1.35 DM,Arial,sans-serif;letter-spacing:0;color:#584830;margin-top:.85rem;white-space:normal}.evidence-main{font:400 clamp(1.45rem,2.4vw,2.6rem)/1.27 Georgia,serif;max-width:34ch}.evidence-source{font:400 clamp(.85rem,1.05vw,1.03rem)/1.45 DM,Arial,sans-serif;max-width:55ch;margin-top:1.1rem;color:#564837}.evidence-source a,.need-evidence a{color:inherit;text-underline-offset:3px}.evidence-nav{display:flex;gap:1.3rem;align-items:center;justify-content:space-between}.evidence-pages{display:flex;align-items:center;gap:.65rem}.evidence-pages button{padding:0;border:1px solid #826647;background:transparent;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 5px #0000}.evidence-pages button.active{background:#84482d;border-color:#84482d}.evidence-conclusion{font:italic clamp(1.2rem,2vw,1.9rem)/1.3 Georgia,serif;max-width:50ch;color:#78492f;animation:appear .5s both}.need-evidence{font-size:.9rem;color:#e8d4a9;margin-top:1.1rem}.need-evidence summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.need-evidence p{font:400 .95rem/1.45 DM,Arial,sans-serif;max-width:60ch;margin:.6rem 0}
+@media(max-width:850px){.motivation-intro,.evidence-folio{grid-template-columns:1fr;gap:.8rem}.motivation-scene{padding:5rem var(--side) 3rem;justify-content:center;gap:1.3rem}.evidence-value{font-size:clamp(4rem,13vw,8rem)}.motivation-evidence{min-height:0;padding:1.25rem 0}.evidence-nav{gap:.55rem}.evidence-nav .ink-button{font-size:.85rem;padding:.45rem .6rem}.evidence-pages{gap:.45rem}.evidence-value span{margin-top:.4rem}.rain-scene .rain-narrative h2{margin:.6rem 0}.rain-scene .rain-control{margin-top:1rem}}
+@media(max-height:700px) and (min-width:851px){.motivation-scene{padding-top:3.2rem;padding-bottom:1.8rem;gap:1rem}.motivation-evidence{min-height:0;padding:1.4rem 0}.evidence-value{font-size:clamp(3.4rem,9vw,8rem)}.rain-scene .rain-narrative h2{font-size:clamp(2.5rem,4.8vw,4.7rem)}.rain-scene .rain-narrative>p{margin-top:.65rem}.rain-control{margin-top:1rem}}
 </style>
 </head>
 <body>
@@ -27,21 +34,31 @@
 <img class="landscape" src="vale_pintura.webp" alt="Pintura de um vale seco, cercado por montanhas e nuvens">
 <div class="vignette"></div>
 <div class="opening">
-<p class="overline">Uma história sobre a aprendizagem</p>
 <h1>O enigma do<br>vale <i>perdido.</i></h1>
 <button class="bare start" data-go="chuva">Entrar na história <span aria-hidden="true">↓</span></button>
 </div>
 </section>
-<section id="chuva" class="scene rain-scene" data-name="À primeira vista, nada">
-<img class="landscape" src="vale_pintura.webp" alt="O mesmo vale desabitado">
-<div class="storm" id="storm1"></div><canvas id="rain1" class="rain-canvas" aria-hidden="true"></canvas><div class="vignette soft"></div>
-<div class="rain-narrative">
-<p class="story-lead">Durante muito tempo, quem atravessasse aquele vale encontraria apenas pedra, poeira e silêncio.</p>
-<h2>À primeira vista,<br><i>nada.</i></h2>
-<p>E se uma de suas condições mudasse?</p>
-<div class="rain-control"><label for="rainRange">Chuva <output id="rainValue" for="rainRange">Ausente</output></label><input id="rainRange" type="range" min="0" max="5" value="0" step="1"><div class="range-ends"><span>Ausente</span><span>Intensa</span></div></div>
+<section id="chuva" class="scene rain-scene" data-name="O mistério do vale perdido">
+<img class="landscape" src="vale_pintura.webp" alt="Pintura do vale seco, sem vegetação visível">
+<img class="landscape opening-bloom" id="openingBloom" src="vale_florido.webp" alt="" aria-hidden="true">
+<div class="storm" id="storm1"></div><canvas id="rain1" class="rain-canvas" aria-hidden="true"></canvas><div class="vignette soft rain-vignette"></div>
+<div class="rain-narrative" id="rainBefore">
+<h2>O vale que<br><i>ninguém compreendia.</i></h2>
+<p class="story-lead">Durante anos, as expedições relatavam a mesma paisagem. Pedras, poeira e silêncio. Ninguém encontrava ali sinais visíveis de vida.</p>
+<p>As condições permaneciam as mesmas. Mas vejam o que uma pequena mudança pode fazer.</p>
+<div class="rain-control"><label for="rainRange">Chuva <output id="rainValue" for="rainRange">Ausente</output></label><input id="rainRange" type="range" min="0" max="5" value="0" step="1"><div class="range-ends"><span>Ausente</span><span>Intensa</span></div><button id="openingTime" class="light-button" disabled>Deixar o tempo passar</button></div>
 </div>
-<div class="bottom-note">Deixemos o vale em suspenso. <button data-go="medida" class="bare" aria-label="Continuar a história">↓</button></div>
+<div class="rain-narrative opening-after" id="rainAfter" hidden aria-live="polite"><h2>O mesmo vale.<br><i>Outra paisagem.</i></h2><p class="story-lead">O que parecia não ter vida floresceu quando as condições mudaram.</p><button class="bare start" data-go="motivacao">Continuar <span aria-hidden="true">↓</span></button></div>
+</section>
+<section id="motivacao" class="scene paper motivation-scene" data-name="O outro vale — a motivação para aprender">
+<div class="motivation-intro"><h2>O outro <i>vale.</i></h2><p>Vejo uma grande semelhança entre esse vale e a forma predominante de se ensinar hoje.</p></div>
+<div class="motivation-evidence" aria-live="polite">
+<div class="evidence-folio" data-evidence="0"><div class="evidence-value">107 <span>estudos longitudinais</span></div><div class="evidence-body"><p class="evidence-main">Ao longo da escolarização, a motivação intrínseca está entre os aspectos que mais diminuem.</p><p class="evidence-source">Meta-análise de 2019 · <a href="https://doi.org/10.3102/0034654318819127" target="_blank" rel="noopener noreferrer">Consultar estudo</a></p></div></div>
+<div class="evidence-folio" data-evidence="1" hidden><div class="evidence-value">1 em 4<span>aproximadamente</span></div><div class="evidence-body"><p class="evidence-main">Passou a um perfil menos favorável de motivação e engajamento em apenas quatro meses.</p><p class="evidence-source">502 estudantes do 7º ano, China · Pesquisa longitudinal, 2025 · <a href="https://doi.org/10.1111/jora.70101" target="_blank" rel="noopener noreferrer">Consultar estudo</a></p></div></div>
+<div class="evidence-folio" data-evidence="2" hidden><div class="evidence-value">28,4%<span>no Brasil</span></div><div class="evidence-body"><p class="evidence-main">Indicaram a falta de motivação como um dos motivos para faltar às aulas.</p><p class="evidence-source">Estudantes dos anos finais do fundamental e ensino médio, levantamento nacional de 2024 · Estudo preliminar, ainda não revisado por pares · <a href="https://doi.org/10.21203/rs.3.rs-5167718/v1" target="_blank" rel="noopener noreferrer">Consultar estudo</a></p></div></div>
+</div>
+<div class="evidence-nav"><button id="evidencePrev" class="ink-button" disabled>← Anterior</button><div class="evidence-pages" id="evidencePages" aria-label="Evidências"><button type="button" class="active" data-study="0" aria-label="Primeiro estudo" aria-current="true"></button><button type="button" data-study="1" aria-label="Segundo estudo"></button><button type="button" data-study="2" aria-label="Terceiro estudo"></button></div><button id="evidenceNext" class="ink-button">Próxima evidência →</button></div>
+<p class="evidence-conclusion" id="evidenceConclusion" hidden>Do ponto de vista da motivação para aprender, esse vale realmente parece perdido.</p>
 </section>
 <section id="medida" class="scene paper measurement" data-name="Uma mesma medida para todos?">
 <div class="paper-head"><h2>Uma mesma medida<br><i>para todos?</i></h2><p>O mesmo conteúdo. Da mesma maneira. No mesmo ritmo.</p></div>
@@ -64,6 +81,7 @@
 <p class="context">Crianças com altas habilidades ou superdotação</p>
 <div class="need-list"><p><strong>Intelectuais</strong> Ir além, investigar, formular perguntas, enfrentar desafios.</p><p><strong>Criativas</strong> Experimentar, imaginar, construir algo próprio.</p><p><strong>Emocionais</strong> Pertencer, ser compreendido, confiar em si, lidar com frustrações.</p></div>
 <p class="last">Quando essas necessidades não encontram espaço, algumas crianças vão deixando de perguntar, de participar ou de acreditar em si mesmas.</p>
+<details class="need-evidence"><summary>O que uma pesquisa com crianças mostrou</summary><p>Entre 1.438 crianças acompanhadas por dois anos, aquelas identificadas com superdotação começaram com maior motivação intrínseca, mas perderam essa vantagem; tiveram aumento mais acentuado da desmotivação e da motivação por pressões externas.</p><a href="https://doi.org/10.1016/j.lindif.2023.102345" target="_blank" rel="noopener noreferrer">Estudo longitudinal de 2023</a></details>
 </div></section>
 <section id="olhar" class="scene paper quote-scene" data-name="O olhar do outro pode tornar-se o nosso">
 <div class="quote-layout">
@@ -112,13 +130,11 @@
 <img class="landscape" src="memoria_pintura.webp" alt="Pintura contemplativa de criança com caderno ao entardecer, cercada pela natureza"><div class="vignette"></div>
 <div class="memory-copy"><h2>Eu também conheço<br>essa <i>sensação.</i></h2><p>As perguntas fora da curva.<br>Um jeito diferente de aprender.<br>A vontade de mudar alguma coisa.</p><p class="personal">O que durante tanto tempo me fez sentir diferente foi fundamental para eu criar a Escola Legal.</p></div>
 </section>
-<section id="retorno" class="scene finale" data-name="O que o vale guardava?">
-<img class="landscape" src="vale_pintura.webp" alt="O vale seco do início da história">
-<img class="landscape bloom" id="bloom" src="vale_florido.webp" alt="" aria-hidden="true">
-<div class="storm" id="storm2"></div><canvas id="rain2" class="rain-canvas" aria-hidden="true"></canvas><div class="vignette soft finale-vignette"></div>
-<div class="final-before" id="finalBefore"><h2>O que o vale<br><i>guardava?</i></h2><p>Voltemos à paisagem do início.</p><div class="final-control"><p id="finalWeather" aria-live="polite"></p><button class="light-button" id="returnRain">Trazer a chuva</button><button class="light-button" id="time">Deixar o tempo passar</button></div></div>
-<div class="final-after" id="finalAfter" hidden aria-live="polite"><h2>A vida já<br><i>estava aqui.</i></h2><p>O que mudou foram as condições.</p><p class="signature">Nilton Machado · Escola Legal</p></div>
-<button class="bare replay" id="replay" hidden>Recomeçar a história ↺</button>
+<section id="retorno" class="scene finale closing-valley" data-name="O que o vale guardava?">
+<img class="landscape" src="vale_florido.webp" alt="A pintura do vale do início, agora coberto por flores e vegetação">
+<div class="vignette soft finale-vignette"></div>
+<div class="final-after"><h2>A vida já<br><i>estava aqui.</i></h2><p>O que mudou foram as condições.</p><p class="signature">Nilton Machado · Escola Legal</p></div>
+<button class="bare replay" id="replay">Recomeçar a história ↺</button>
 </section>
 </main>
 <script>(()=>{"use strict";
@@ -133,8 +149,8 @@ $('menu').onclick=()=>toggleMenu($('sumario').hidden);$('closeMenu').onclick=()=
 scenes.forEach(s=>{let li=document.createElement('li'),b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>{toggleMenu(false);go(s.id)};li.append(b);$('links').append(li)});
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('full').title='Use F11 para tela cheia'}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleMenu(false);return}if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();jump(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();jump(-1)}if(e.key.toLowerCase()==='f')$('full').click();if(e.key==='Home')go('abertura');if(e.key==='End')go('retorno')});
-let rainLevel=0, finalLevel=0, finalRunning=false, finaleToken=0;const rainNames=['Ausente','Garoa','Leve','Moderada','Forte','Intensa'];
-function weather(){rainLevel=Number($('rainRange').value);$('rainValue').textContent=rainNames[rainLevel];$('storm1').style.opacity=String(rainLevel*.14);if(!finalRunning){$('finalWeather').textContent=rainLevel?'A chuva escolhida: '+rainNames[rainLevel].toLowerCase()+'.':'Ainda não trouxemos a chuva.';$('returnRain').hidden=rainLevel>0;$('time').disabled=rainLevel===0;}}
+let rainLevel=0, openingRunning=false, openingToken=0;const rainNames=['Ausente','Garoa','Leve','Moderada','Forte','Intensa'];
+function weather(){if(openingRunning)return;rainLevel=Number($('rainRange').value);$('rainValue').textContent=rainNames[rainLevel];$('storm1').style.opacity=String(rainLevel*.14);$('openingTime').disabled=rainLevel===0;}
 $('rainRange').addEventListener('input',weather);weather();
 function rain(canvas, intensity){
  let ctx=canvas.getContext('2d'), w=1,h=1,dpr=1, drops=[], splashes=[], active=false, started=false, last=0, wind=-.27, targetWind=-.27;
@@ -154,7 +170,7 @@ function rain(canvas, intensity){
  }
  new IntersectionObserver(es=>{active=es[0].isIntersecting;if(active&&!started){started=true;requestAnimationFrame(frame)}},{threshold:0}).observe(canvas.parentElement);
 }
-rain($('rain1'),()=>rainLevel);rain($('rain2'),()=>finalLevel);
+rain($('rain1'),()=>rainLevel);
 const classDiagram=document.querySelector('.class-diagram'), learners=[...document.querySelectorAll('.learner')];let classJobs=[];
 function resetClass(){classJobs.forEach(clearTimeout);classJobs=[];classDiagram.classList.remove('playing','done');learners.forEach(x=>x.classList.remove('revealed'));$('startClass').textContent='Iniciar a aula';$('startClass').disabled=false}
 $('startClass').onclick=()=>{resetClass();void classDiagram.offsetHeight;classDiagram.classList.add('playing');$('startClass').disabled=true;learners.forEach((x,i)=>classJobs.push(setTimeout(()=>x.classList.add('revealed'),reduce?0:[1550,2250,2850][i])));classJobs.push(setTimeout(()=>{classDiagram.classList.add('done');$('startClass').disabled=false;$('startClass').textContent='Repetir a aula'},reduce?20:3500))};
@@ -186,10 +202,13 @@ $('pathA').onclick=()=>chooseRoute('A');$('pathB').onclick=()=>chooseRoute('B');
 function resetRoute(){route=null;routeProgress=0;routeHint=false;routeToken++;$('pathA').disabled=$('pathB').disabled=false;$('routePrompt').textContent='Temos um objetivo. Qual caminho vamos experimentar?';drawMap()}
 $('routeReset').onclick=resetRoute;
 $('revealReasons').onclick=()=>{let showing=$('reasons').hidden;$('reasons').hidden=!showing;$('revealReasons').setAttribute('aria-expanded',String(showing));$('revealReasons').textContent=showing?'Ocultar as razões':'Revelar as razões'};
-$('returnRain').onclick=()=>{$('rainRange').value=3;weather();finalLevel=rainLevel;$('storm2').style.opacity=String(finalLevel*.13)};
-const later=(ms)=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,200):ms));
-$('time').onclick=async()=>{if(finalRunning||!rainLevel)return;let token=++finaleToken;finalRunning=true;$('time').disabled=true;$('time').textContent='O tempo está passando…';finalLevel=rainLevel;$('storm2').style.opacity=String(finalLevel*.14);await later(2200+(5-rainLevel)*500);if(token!==finaleToken)return;finalLevel=0;$('storm2').style.opacity='0';await later(800);if(token!==finaleToken)return;$('finalBefore').style.transition='opacity .8s';$('finalBefore').style.opacity='0';await later(700);if(token!==finaleToken)return;$('finalBefore').hidden=true;$('retorno').classList.add('blooming');$('bloom').alt='A mesma pintura do vale agora coberta de flores e vegetação';$('bloom').removeAttribute('aria-hidden');await later(4500);if(token!==finaleToken)return;$('finalAfter').hidden=false;$('replay').hidden=false;};
-function reinit(){++finaleToken;finalRunning=false;finalLevel=0;rainLevel=0;$('rainRange').value=0;$('storm2').style.opacity='0';$('retorno').classList.remove('blooming');$('bloom').setAttribute('aria-hidden','true');$('bloom').alt='';$('finalBefore').hidden=false;$('finalBefore').style.opacity='1';$('finalAfter').hidden=true;$('replay').hidden=true;$('time').textContent='Deixar o tempo passar';weather();resetClass();resetRoute();$('mirrorStage').classList.remove('flipped');$('mirrorButton').textContent='Quando o olhar se repete';$('mirrorButton').setAttribute('aria-pressed','false');$('reasons').hidden=true;$('revealReasons').textContent='Revelar as razões';$('revealReasons').setAttribute('aria-expanded','false');toggleMenu(false);go('abertura',true)}
+const later=(ms)=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,120):ms));
+$('openingTime').onclick=async()=>{if(openingRunning||!rainLevel)return;let token=++openingToken;openingRunning=true;$('openingTime').disabled=true;$('rainRange').disabled=true;$('openingTime').textContent='O tempo está passando…';await later(2100+(5-rainLevel)*350);if(token!==openingToken)return;rainLevel=0;$('storm1').style.opacity='0';$('rainBefore').style.opacity='0';await later(650);if(token!==openingToken)return;$('rainBefore').hidden=true;$('chuva').classList.add('opening-blooming');$('openingBloom').alt='A mesma paisagem do vale agora coberta de flores e vegetação';$('openingBloom').removeAttribute('aria-hidden');await later(4800);if(token!==openingToken)return;$('rainAfter').hidden=false;};
+const evidenceFolios=[...document.querySelectorAll('[data-evidence]')], evidenceDots=[...document.querySelectorAll('[data-study]')];let currentEvidence=0;
+function showEvidence(i){currentEvidence=Math.max(0,Math.min(evidenceFolios.length-1,i));evidenceFolios.forEach((e,n)=>e.hidden=n!==currentEvidence);evidenceDots.forEach((e,n)=>{e.classList.toggle('active',n===currentEvidence);if(n===currentEvidence)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current');});$('evidencePrev').disabled=currentEvidence===0;let last=currentEvidence===evidenceFolios.length-1;$('evidenceConclusion').hidden=!last;$('evidenceNext').textContent=last?'Continuar →':'Próxima evidência →';}
+$('evidencePrev').onclick=()=>showEvidence(currentEvidence-1);$('evidenceNext').onclick=()=>currentEvidence===evidenceFolios.length-1?go('medida'):showEvidence(currentEvidence+1);evidenceDots.forEach((b,i)=>b.onclick=()=>showEvidence(i));showEvidence(0);
+function resetOpening(){++openingToken;openingRunning=false;rainLevel=0;$('rainRange').disabled=false;$('rainRange').value=0;$('storm1').style.opacity='0';$('chuva').classList.remove('opening-blooming');$('openingBloom').setAttribute('aria-hidden','true');$('openingBloom').alt='';$('rainBefore').hidden=false;$('rainBefore').style.opacity='1';$('rainAfter').hidden=true;$('openingTime').textContent='Deixar o tempo passar';weather();}
+function reinit(){resetOpening();showEvidence(0);resetClass();resetRoute();$('mirrorStage').classList.remove('flipped');$('mirrorButton').textContent='Quando o olhar se repete';$('mirrorButton').setAttribute('aria-pressed','false');$('reasons').hidden=true;$('revealReasons').textContent='Revelar as razões';$('revealReasons').setAttribute('aria-expanded','false');document.querySelectorAll('details').forEach(d=>d.open=false);toggleMenu(false);go('abertura',true)}
 $('restart').onclick=reinit;$('replay').onclick=reinit;
 })();
 </script>
